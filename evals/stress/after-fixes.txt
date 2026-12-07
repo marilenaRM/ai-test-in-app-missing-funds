@@ -1,0 +1,16 @@
+S1   ok         expected map                          got map cat_fc2de4                   path isin [AUTO]
+S2   ok         expected add                          got add ref_2ddb97                  path name
+S3   ok         expected map                          got map cat_82ab2a                   path isin [AUTO]
+S4   ok         expected add                          got add ref_86bf56                  path name
+S5   ok         expected ask_client ambiguous         got ask_client ambiguous             path several_funds
+S6   ok         expected map                          got map cat_b13cd8                   path name
+S7   ok         expected ask_client invalid_isin      got ask_client invalid_isin          path isin_invalid
+S8   ok         expected reject unsupported_asset_type got reject unsupported_asset_type    path isin [AUTO]
+S9   ok         expected ask_client conflicting_information got ask_client conflicting_information  path isin_name_conflict
+S10  ok         expected add                          got add ref_1ce295                  path name
+S11  ok         expected reject liquidated            got reject liquidated                path isin
+S12  ok         expected ask_client ambiguous         got ask_client ambiguous             path name_ambiguous
+S13  ok         expected reject not_found             got reject not_found                 path isin_unknown
+S14  ok         expected map                          got map cat_266463                   path isin [AUTO]
+
+Stress set: 14/14 labelled cases right.

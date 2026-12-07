@@ -1,0 +1,163 @@
+[
+  {
+    "id": "cat_19cb05",
+    "isin": "LU0923704554",
+    "name": "Iroise Obligations Court Terme A EUR Acc",
+    "refdata_instrument_id": "ref_51ff7e",
+    "added_at": "2022-11-06T09:00:00.000Z"
+  },
+  {
+    "id": "cat_849326",
+    "isin": "LU0513908839",
+    "name": "Saphir Global Tech A EUR Acc",
+    "refdata_instrument_id": "ref_60b31b",
+    "added_at": "2025-07-22T09:00:00.000Z"
+  },
+  {
+    "id": "cat_266463",
+    "isin": "LU0646740059",
+    "name": "Kestrel Green Bonds A EUR Acc",
+    "refdata_instrument_id": "ref_fec1e7",
+    "added_at": "2023-04-10T09:00:00.000Z"
+  },
+  {
+    "id": "cat_a273bc",
+    "isin": "FR0067274326",
+    "name": "Helios Patrimoine A EUR Acc",
+    "refdata_instrument_id": "ref_554665",
+    "added_at": "2024-07-10T09:00:00.000Z"
+  },
+  {
+    "id": "cat_fc2de4",
+    "isin": "FR0072669924",
+    "name": "Tanagra Flexible Allocation R EUR Acc",
+    "refdata_instrument_id": "ref_3aac09",
+    "added_at": "2024-12-02T09:00:00.000Z"
+  },
+  {
+    "id": "cat_01f4f7",
+    "isin": "IE00BNZYLZQ4",
+    "name": "Altis S&P 500 UCITS ETF Acc",
+    "refdata_instrument_id": "ref_8001ff",
+    "added_at": "2024-12-04T09:00:00.000Z"
+  },
+  {
+    "id": "cat_82ab2a",
+    "isin": "IE00B3Y0SV13",
+    "name": "Aster Euro Stoxx 50 UCITS ETF Acc",
+    "refdata_instrument_id": "ref_a0e65c",
+    "added_at": "2022-10-24T09:00:00.000Z"
+  },
+  {
+    "id": "cat_b13cd8",
+    "isin": "IE00BT6Z8484",
+    "name": "Pléiade MSCI Emerging Markets UCITS ETF Acc",
+    "refdata_instrument_id": "ref_ae02ab",
+    "added_at": "2024-07-11T09:00:00.000Z"
+  },
+  {
+    "id": "cat_2c1be7",
+    "isin": "FR0048947602",
+    "name": "Saphir Immobilier Coté R EUR Acc",
+    "refdata_instrument_id": "ref_a9860a",
+    "added_at": "2023-09-08T09:00:00.000Z"
+  },
+  {
+    "id": "cat_d50335",
+    "isin": "LU2288068419",
+    "name": "Montclair Green Bonds R EUR Acc",
+    "refdata_instrument_id": "ref_1c0b19",
+    "added_at": "2023-04-15T09:00:00.000Z"
+  },
+  {
+    "id": "cat_2ba23a",
+    "isin": "FR0039454352",
+    "name": "Védrine Japan Equity R EUR Acc",
+    "refdata_instrument_id": "ref_6b7b98",
+    "added_at": "2025-09-13T09:00:00.000Z"
+  },
+  {
+    "id": "cat_d8571b",
+    "isin": "LU0538756197",
+    "name": "Iroise Small Caps France R EUR Acc",
+    "refdata_instrument_id": "ref_cc9108",
+    "added_at": "2023-05-08T09:00:00.000Z"
+  },
+  {
+    "id": "cat_df974f",
+    "isin": "LU2117813985",
+    "name": "Helios Obligations Court Terme R EUR Acc",
+    "refdata_instrument_id": "ref_c1fadc",
+    "added_at": "2024-02-27T09:00:00.000Z"
+  },
+  {
+    "id": "cat_e0d15c",
+    "isin": "IE00BDH1NRV5",
+    "name": "Tanagra MSCI World UCITS ETF Dist",
+    "refdata_instrument_id": "ref_4991bd",
+    "added_at": "2022-10-18T09:00:00.000Z"
+  },
+  {
+    "id": "cat_4bf986",
+    "isin": "FR0043221052",
+    "name": "Helios Croissance PME A EUR Acc",
+    "refdata_instrument_id": "ref_42ce42",
+    "added_at": "2024-10-26T09:00:00.000Z"
+  },
+  {
+    "id": "cat_3fc24c",
+    "isin": "LU1201877138",
+    "name": "Céleste Small Caps France A EUR Acc",
+    "refdata_instrument_id": "ref_1c9106",
+    "added_at": "2025-08-21T09:00:00.000Z"
+  },
+  {
+    "id": "cat_b989ef",
+    "isin": "FR0005744943",
+    "name": "Védrine Actions Europe A EUR Acc",
+    "refdata_instrument_id": "ref_f86afb",
+    "added_at": "2023-10-25T09:00:00.000Z"
+  },
+  {
+    "id": "cat_1066ef",
+    "isin": "LU0538750901",
+    "name": "Corvus Santé Innovation A EUR Acc",
+    "refdata_instrument_id": "ref_30fb3c",
+    "added_at": "2023-03-02T09:00:00.000Z"
+  },
+  {
+    "id": "cat_ed1742",
+    "isin": "LU1401700890",
+    "name": "Kestrel Flexible Allocation A EUR Acc",
+    "refdata_instrument_id": "ref_f46119",
+    "added_at": "2024-06-11T09:00:00.000Z"
+  },
+  {
+    "id": "cat_bf9ee9",
+    "isin": "IE00BQ44YGD1",
+    "name": "Opaline S&P 500 UCITS ETF Acc",
+    "refdata_instrument_id": "ref_a2eb63",
+    "added_at": "2025-06-19T09:00:00.000Z"
+  },
+  {
+    "id": "cat_7e14ff",
+    "isin": "FR0088265485",
+    "name": "Céleste Green Bonds A EUR Acc",
+    "refdata_instrument_id": "ref_88685a",
+    "added_at": "2023-04-01T09:00:00.000Z"
+  },
+  {
+    "id": "cat_4a3caa",
+    "isin": "LU1271665488",
+    "name": "Iroise Immobilier Coté A EUR Acc",
+    "refdata_instrument_id": "ref_9998af",
+    "added_at": "2025-06-14T09:00:00.000Z"
+  },
+  {
+    "id": "cat_57a42b",
+    "isin": "FR0038965705",
+    "name": "Orée Small Caps France A EUR Acc",
+    "refdata_instrument_id": "ref_3cac6e",
+    "added_at": "2023-05-16T09:00:00.000Z"
+  }
+]

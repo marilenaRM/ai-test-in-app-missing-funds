@@ -1,0 +1,274 @@
+[
+  {
+    "id": "Q1",
+    "message": "Bonjour, j'ai un ETF Euro Stoxx 50, il n'apparaît pas.",
+    "expected": "ask_client ambiguous",
+    "language": "fr",
+    "reply_mentions": ["Aster Euro Stoxx 50", "Céleste Euro Stoxx 50", "Saphir Euro Stoxx 50"],
+    "why": "generic name, three funds fit"
+  },
+  {
+    "id": "Q2",
+    "message": "Hi, my S&P 500 ETF is missing from the app.",
+    "expected": "ask_client ambiguous",
+    "language": "en",
+    "reply_mentions": ["Altis S&P 500", "Opaline S&P 500"],
+    "why": "generic name, two funds fit"
+  },
+  {
+    "id": "Q3",
+    "message": "Il me manque le fonds Green Bonds.",
+    "expected": "ask_client ambiguous",
+    "language": "fr",
+    "reply_mentions": ["Céleste Green Bonds", "Kestrel Green Bonds", "Montclair Green Bonds"],
+    "why": "generic name, three funds fit"
+  },
+  {
+    "id": "Q4",
+    "message": "Je détiens Small Caps France dans mon PEA.",
+    "expected": "ask_client ambiguous",
+    "language": "fr",
+    "reply_mentions": ["Céleste Small Caps France", "Iroise Small Caps France", "Orée Small Caps France"],
+    "why": "generic name, several funds fit"
+  },
+  {
+    "id": "Q5",
+    "message": "Bonjour, Santé Innovation est introuvable.",
+    "expected": "ask_client ambiguous",
+    "language": "fr",
+    "reply_mentions": ["Corvus Santé Innovation", "Védrine Santé Innovation"],
+    "why": "generic name, two funds fit"
+  },
+  {
+    "id": "Q6",
+    "message": "Norvane Actions Europe est introuvable.",
+    "expected": "ask_client ambiguous",
+    "language": "fr",
+    "reply_mentions": ["A EUR Acc", "I EUR Acc"],
+    "why": "one fund, two classes"
+  },
+  {
+    "id": "Q7",
+    "message": "Hello, Kestrel Green Bonds is missing, thanks.",
+    "expected": "ask_client ambiguous",
+    "language": "en",
+    "reply_mentions": ["A EUR Acc", "A USD Acc"],
+    "why": "one fund, two classes"
+  },
+  {
+    "id": "Q8",
+    "message": "Helios Patrimoine part A svp",
+    "expected": "ask_client ambiguous",
+    "language": "fr",
+    "reply_mentions": ["A EUR Acc", "A USD Acc"],
+    "why": "letter A fits both classes"
+  },
+  {
+    "id": "Q9",
+    "message": "Védrine Santé Innovation part R",
+    "expected": "ask_client ambiguous",
+    "language": "fr",
+    "reply_mentions": ["A EUR Acc", "C EUR Dist", "I EUR Acc"],
+    "why": "the stated class does not exist"
+  },
+  {
+    "id": "Q10",
+    "message": "Bonjour, il me manque le fonds Bluefin Absolute Return.",
+    "expected": "ask_client not_identified",
+    "language": "fr",
+    "reply_mentions": ["Bluefin Absolute Return"],
+    "why": "name unknown to RefData"
+  },
+  {
+    "id": "Q11",
+    "message": "Hi, please add Atlas Horizon 2040.",
+    "expected": "ask_client not_identified",
+    "language": "en",
+    "reply_mentions": ["Atlas Horizon 2040"],
+    "why": "name unknown to RefData"
+  },
+  {
+    "id": "Q12",
+    "message": "Bonjour, mon fonds n'apparaît pas dans l'appli.",
+    "expected": "ask_client not_identified",
+    "language": "fr",
+    "reply_mentions": ["ISIN"],
+    "why": "no name, no ISIN"
+  },
+  {
+    "id": "Q13",
+    "message": "J'ai un fonds immobilier chez ma banque, impossible de le trouver.",
+    "expected": "ask_client not_identified",
+    "language": "fr",
+    "reply_mentions": ["ISIN"],
+    "why": "generic description"
+  },
+  {
+    "id": "Q14",
+    "message": "FR0046163021 introuvable",
+    "expected": "ask_client invalid_isin",
+    "language": "fr",
+    "reply_mentions": ["FR0046163021"],
+    "why": "check digit fails"
+  },
+  {
+    "id": "Q15",
+    "message": "Could you add LU0513908838? Thanks",
+    "expected": "ask_client invalid_isin",
+    "language": "en",
+    "reply_mentions": ["LU0513908838"],
+    "why": "check digit fails"
+  },
+  {
+    "id": "Q16",
+    "message": "Saphir Global Tech A EUR Acc, isin lu0513908830",
+    "expected": "ask_client invalid_isin",
+    "language": "fr",
+    "reply_mentions": ["LU0513908830"],
+    "why": "check digit fails even though the name matches"
+  },
+  {
+    "id": "Q17",
+    "message": "Il me manque Orée Japan Equity et Tanagra MSCI World.",
+    "expected": "ask_client ambiguous",
+    "language": "fr",
+    "reply_mentions": ["une demande par fonds"],
+    "why": "two funds"
+  },
+  {
+    "id": "Q18",
+    "message": "I hold FR0046163020 and LU0513908839, neither shows up.",
+    "expected": "ask_client ambiguous",
+    "language": "en",
+    "reply_mentions": ["one request per fund"],
+    "why": "two ISINs"
+  },
+  {
+    "id": "Q19",
+    "message": "Bonjour, Saphir Global Tech (FR0012345676) est introuvable.",
+    "expected": "ask_client conflicting_information",
+    "language": "fr",
+    "reply_mentions": ["FR0012345676", "Saphir Global Tech"],
+    "why": "valid ISIN unknown to RefData, known name"
+  },
+  {
+    "id": "Q20",
+    "message": "Hello, Helios Patrimoine in dollars, ISIN FR0067274326, is missing.",
+    "expected": "ask_client conflicting_information",
+    "language": "en",
+    "reply_mentions": ["FR0067274326", "Helios Patrimoine A EUR Acc"],
+    "why": "USD stated, ISIN is A EUR Acc"
+  },
+  {
+    "id": "Q21",
+    "message": "Bonjour, je relance, toujours rien.",
+    "expected": "ask_client not_identified",
+    "language": "fr",
+    "reply_mentions": ["ISIN"],
+    "why": "follow-up, no earlier request in this set"
+  },
+  {
+    "id": "Q22",
+    "message": "Hello, je ne trouve pas Kestrel Green Bonds part en dollars, merci",
+    "expected": "identified",
+    "language": "fr",
+    "reply_mentions": ["LU1211468209"],
+    "why": "control: one class left; French message that opens with Hello"
+  },
+  {
+    "id": "Q23",
+    "message": "Pléiade MSCI Emerging Markets ETF capitalisant",
+    "expected": "identified",
+    "language": "fr",
+    "reply_mentions": ["IE00BT6Z8484"],
+    "why": "control: one class left"
+  },
+  {
+    "id": "Q24",
+    "message": "Hi, I hold Tanagra MSCI World UCITS ETF, please add it.",
+    "expected": "identified",
+    "language": "en",
+    "reply_mentions": ["IE00BDH1NRV5"],
+    "why": "control: a single class exists"
+  },
+  {
+    "id": "Q25",
+    "message": "Hello, mon ETF Euro Stoxx 50 Aster n'apparaît pas",
+    "expected": "identified",
+    "language": "fr",
+    "reply_mentions": ["IE00B3Y0SV13"],
+    "why": "control: the brand leaves one fund; French message that opens with Hello"
+  },
+  {
+    "id": "Q26",
+    "message": "Morning! Vedrine Japan Equity isn't showing.",
+    "expected": "identified",
+    "language": "en",
+    "reply_mentions": ["FR0039454352"],
+    "why": "control: a single class exists"
+  },
+  {
+    "id": "Q27",
+    "message": "LU0513908839",
+    "expected": "identified",
+    "language": "fr",
+    "reply_mentions": ["LU0513908839"],
+    "why": "control: a bare ISIN has no word in either language, French by default"
+  },
+  {
+    "id": "Q28",
+    "message": "Kestrel Green Bonds A USD Acc",
+    "expected": "identified",
+    "language": "fr",
+    "reply_mentions": ["LU1211468209"],
+    "why": "control: a bare name and class, French by default"
+  },
+  {
+    "id": "Q29",
+    "message": "IE00BM7LVT37",
+    "expected": "ask_client invalid_isin",
+    "language": "fr",
+    "reply_mentions": ["IE00BM7LVT37"],
+    "why": "check digit fails; no word in either language, French by default"
+  },
+  {
+    "id": "Q30",
+    "message": "LU0513908839 please",
+    "expected": "identified",
+    "language": "en",
+    "reply_mentions": ["LU0513908839"],
+    "why": "control: one English word is enough"
+  },
+  {
+    "id": "Q31",
+    "message": "I can't find my Green Bonds fund.",
+    "expected": "ask_client ambiguous",
+    "language": "en",
+    "reply_mentions": ["Céleste Green Bonds", "Kestrel Green Bonds", "Montclair Green Bonds"],
+    "why": "generic name in English, three funds fit"
+  },
+  {
+    "id": "Q32",
+    "message": "Bonjour, je cherche un ETF MSCI Emerging Markets Pléiade distribuant",
+    "expected": "identified",
+    "language": "fr",
+    "reply_mentions": ["IE00BM7LVT36"],
+    "why": "control: the brand is not the first word; one class left"
+  },
+  {
+    "id": "Q33",
+    "message": "Fonds Japan Equity ?",
+    "expected": "ask_client ambiguous",
+    "language": "fr",
+    "reply_mentions": ["Orée Japan Equity", "Védrine Japan Equity"],
+    "why": "generic name, two funds fit"
+  },
+  {
+    "id": "Q34",
+    "message": "Hello, small caps france fund from Orée, part I",
+    "expected": "identified",
+    "language": "en",
+    "reply_mentions": ["FR0097254157"],
+    "why": "control: the brand is written last; one class left"
+  }
+]

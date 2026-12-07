@@ -1,0 +1,257 @@
+{
+  "at": "2026-12-03T13:10:55.876Z",
+  "model": "claude-sonnet-5-5",
+  "extraction": {
+    "cache_hits": 0,
+    "model_calls": 34,
+    "input_tokens": 46300,
+    "output_tokens": 2868
+  },
+  "n": 34,
+  "right": 32,
+  "rows": [
+    {
+      "id": "Q1",
+      "expected": "ask_client ambiguous",
+      "got": "ask_client ambiguous",
+      "path": "name_ambiguous",
+      "issues": []
+    },
+    {
+      "id": "Q2",
+      "expected": "ask_client ambiguous",
+      "got": "ask_client ambiguous",
+      "path": "name_ambiguous",
+      "issues": []
+    },
+    {
+      "id": "Q3",
+      "expected": "ask_client ambiguous",
+      "got": "ask_client ambiguous",
+      "path": "name_ambiguous",
+      "issues": []
+    },
+    {
+      "id": "Q4",
+      "expected": "ask_client ambiguous",
+      "got": "ask_client ambiguous",
+      "path": "name_ambiguous",
+      "issues": []
+    },
+    {
+      "id": "Q5",
+      "expected": "ask_client ambiguous",
+      "got": "ask_client ambiguous",
+      "path": "name_ambiguous",
+      "issues": []
+    },
+    {
+      "id": "Q6",
+      "expected": "ask_client ambiguous",
+      "got": "ask_client ambiguous",
+      "path": "share_class_ambiguous",
+      "issues": []
+    },
+    {
+      "id": "Q7",
+      "expected": "ask_client ambiguous",
+      "got": "ask_client ambiguous",
+      "path": "share_class_ambiguous",
+      "issues": []
+    },
+    {
+      "id": "Q8",
+      "expected": "ask_client ambiguous",
+      "got": "ask_client ambiguous",
+      "path": "share_class_ambiguous",
+      "issues": []
+    },
+    {
+      "id": "Q9",
+      "expected": "ask_client ambiguous",
+      "got": "ask_client ambiguous",
+      "path": "share_class_ambiguous",
+      "issues": []
+    },
+    {
+      "id": "Q10",
+      "expected": "ask_client not_identified",
+      "got": "ask_client not_identified",
+      "path": "name_unknown",
+      "issues": []
+    },
+    {
+      "id": "Q11",
+      "expected": "ask_client not_identified",
+      "got": "ask_client not_identified",
+      "path": "name_unknown",
+      "issues": []
+    },
+    {
+      "id": "Q12",
+      "expected": "ask_client not_identified",
+      "got": "ask_client not_identified",
+      "path": "name_unknown",
+      "issues": []
+    },
+    {
+      "id": "Q13",
+      "expected": "ask_client not_identified",
+      "got": "ask_client not_identified",
+      "path": "name_unknown",
+      "issues": []
+    },
+    {
+      "id": "Q14",
+      "expected": "ask_client invalid_isin",
+      "got": "ask_client invalid_isin",
+      "path": "isin_invalid",
+      "issues": []
+    },
+    {
+      "id": "Q15",
+      "expected": "ask_client invalid_isin",
+      "got": "ask_client invalid_isin",
+      "path": "isin_invalid",
+      "issues": []
+    },
+    {
+      "id": "Q16",
+      "expected": "ask_client invalid_isin",
+      "got": "ask_client invalid_isin",
+      "path": "isin_invalid",
+      "issues": []
+    },
+    {
+      "id": "Q17",
+      "expected": "ask_client ambiguous",
+      "got": "ask_client ambiguous",
+      "path": "several_funds",
+      "issues": []
+    },
+    {
+      "id": "Q18",
+      "expected": "ask_client ambiguous",
+      "got": "ask_client ambiguous",
+      "path": "several_funds",
+      "issues": []
+    },
+    {
+      "id": "Q19",
+      "expected": "ask_client conflicting_information",
+      "got": "ask_client conflicting_information",
+      "path": "isin_name_conflict",
+      "issues": []
+    },
+    {
+      "id": "Q20",
+      "expected": "ask_client conflicting_information",
+      "got": "ask_client conflicting_information",
+      "path": "isin_name_conflict",
+      "issues": []
+    },
+    {
+      "id": "Q21",
+      "expected": "ask_client not_identified",
+      "got": "ask_client not_identified",
+      "path": "followup",
+      "issues": []
+    },
+    {
+      "id": "Q22",
+      "expected": "identified",
+      "got": "add",
+      "path": "name",
+      "issues": []
+    },
+    {
+      "id": "Q23",
+      "expected": "identified",
+      "got": "map",
+      "path": "name",
+      "issues": []
+    },
+    {
+      "id": "Q24",
+      "expected": "identified",
+      "got": "map",
+      "path": "name",
+      "issues": []
+    },
+    {
+      "id": "Q25",
+      "expected": "identified",
+      "got": "map",
+      "path": "name",
+      "issues": []
+    },
+    {
+      "id": "Q26",
+      "expected": "identified",
+      "got": "map",
+      "path": "name",
+      "issues": []
+    },
+    {
+      "id": "Q27",
+      "expected": "identified",
+      "got": "map",
+      "path": "isin",
+      "issues": []
+    },
+    {
+      "id": "Q28",
+      "expected": "identified",
+      "got": "add",
+      "path": "name",
+      "issues": []
+    },
+    {
+      "id": "Q29",
+      "expected": "ask_client invalid_isin",
+      "got": "ask_client invalid_isin",
+      "path": "isin_invalid",
+      "issues": []
+    },
+    {
+      "id": "Q30",
+      "expected": "identified",
+      "got": "map",
+      "path": "isin",
+      "issues": []
+    },
+    {
+      "id": "Q31",
+      "expected": "ask_client ambiguous",
+      "got": "ask_client not_identified",
+      "path": "name_unknown",
+      "issues": [
+        "expected ask_client ambiguous, got ask_client not_identified",
+        "the reply does not mention \"Céleste Green Bonds\"",
+        "the reply does not mention \"Kestrel Green Bonds\"",
+        "the reply does not mention \"Montclair Green Bonds\""
+      ]
+    },
+    {
+      "id": "Q32",
+      "expected": "identified",
+      "got": "add",
+      "path": "name",
+      "issues": []
+    },
+    {
+      "id": "Q33",
+      "expected": "ask_client ambiguous",
+      "got": "ask_client ambiguous",
+      "path": "name_ambiguous",
+      "issues": []
+    },
+    {
+      "id": "Q34",
+      "expected": "identified",
+      "got": "ask_client not_identified",
+      "path": "name_unknown",
+      "issues": ["expected identified, got ask_client not_identified", "the reply does not mention \"FR0097254157\""]
+    }
+  ]
+}

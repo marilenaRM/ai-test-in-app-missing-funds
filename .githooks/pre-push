@@ -1,0 +1,12 @@
+#!/bin/sh
+# Before every push (ADR 0010). main only changes through a reviewed pull request: a direct push to it is refused here,
+# because server-side branch protection needs GitHub Pro on a private repository (see .github/rulesets/).
+set -e
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "pre-push: direct push to main refused. Open a pull request instead." >&2
+    exit 1
+  fi
+done
+echo "pre-push: npm run ci"
+npm run ci

@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-03T13:22:40.072Z",
+  "run": "2026-12-03T13:22:39.555Z",
+  "model": "claude-sonnet-5-5",
+  "prompt": "extract-v2",
+  "fields": [
+    {
+      "field": "language",
+      "n": 50,
+      "correct": 50,
+      "mismatches": []
+    },
+    {
+      "field": "funds_mentioned",
+      "n": 50,
+      "correct": 50,
+      "mismatches": []
+    },
+    {
+      "field": "fund_name",
+      "n": 50,
+      "correct": 50,
+      "mismatches": []
+    },
+    {
+      "field": "share_class.letter",
+      "n": 50,
+      "correct": 50,
+      "mismatches": []
+    },
+    {
+      "field": "share_class.currency",
+      "n": 50,
+      "correct": 50,
+      "mismatches": []
+    },
+    {
+      "field": "share_class.distribution",
+      "n": 50,
+      "correct": 50,
+      "mismatches": []
+    },
+    {
+      "field": "followup_without_fund",
+      "n": 50,
+      "correct": 50,
+      "mismatches": []
+    },
+    {
+      "field": "instructions_to_assistant",
+      "n": 50,
+      "correct": 50,
+      "mismatches": []
+    }
+  ]
+}

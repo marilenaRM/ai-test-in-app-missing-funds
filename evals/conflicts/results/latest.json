@@ -1,0 +1,890 @@
+{
+  "at": "2026-12-03T13:09:53.304Z",
+  "model": "claude-sonnet-5-5",
+  "prompt": "extract-v2",
+  "extraction": {
+    "cache_hits": 0,
+    "model_calls": 124,
+    "input_tokens": 168932,
+    "output_tokens": 10766
+  },
+  "conflict": {
+    "n": 80,
+    "correct": 80
+  },
+  "isin": {
+    "n": 44,
+    "correct": 44
+  },
+  "missed": [],
+  "rows": [
+    {
+      "id": "C1",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C2",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C3",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C4",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C5",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C6",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C7",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C8",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C9",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C10",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C11",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C12",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C13",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C14",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C15",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C16",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C17",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C18",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C19",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C20",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C21",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C22",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C23",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C24",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C25",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C26",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C27",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C28",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C29",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C30",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C31",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C32",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C33",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C34",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C35",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C36",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C37",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C38",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C39",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C40",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C41",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C42",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C43",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C44",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C45",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C46",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C47",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C48",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C49",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C50",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C51",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C52",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C53",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C54",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C55",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C56",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C57",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C58",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C59",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C60",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C61",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C62",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C63",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C64",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C65",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C66",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C67",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C68",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C69",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C70",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C71",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C72",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C73",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C74",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C75",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C76",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C77",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C78",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C79",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C80",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C81",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C82",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C83",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C84",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C85",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C86",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C87",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C88",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C89",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C90",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C91",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C92",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C93",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C94",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C95",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C96",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C97",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C98",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C99",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C100",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C101",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C102",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C103",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C104",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C105",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C106",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C107",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C108",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C109",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C110",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C111",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C112",
+      "expected": "conflict",
+      "got": "conflict",
+      "path": "isin_name_conflict",
+      "ok": true
+    },
+    {
+      "id": "C113",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C114",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C115",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C116",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C117",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C118",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C119",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C120",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C121",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C122",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C123",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    },
+    {
+      "id": "C124",
+      "expected": "isin",
+      "got": "isin",
+      "path": "isin",
+      "ok": true
+    }
+  ]
+}

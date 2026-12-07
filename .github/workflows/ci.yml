@@ -1,0 +1,137 @@
+# Quality gate for every push and pull request, calling the same npm scripts as a local run (ADR 0010).
+# Hardening: actions pinned to a commit SHA (Dependabot bumps them), read-only token, checkout keeps no credentials,
+# no dependency install script runs, and the model key is scoped to the one step that needs it.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      eval:
+        description: "Run the evaluation on the real model against the sandbox (costs tokens, needs ANTHROPIC_API_KEY)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Runs the checks only when something that can change the job's behaviour changed (code, tests, evals, dependencies,
+  # config, the sandbox, this workflow). A README-only change skips them: skipped jobs still count as passed for a
+  # required status check, so a docs PR is never blocked waiting for a check that never runs.
+  changes:
+    name: Detect relevant changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ] || [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          changed=$(git diff --name-only "$BASE" "$HEAD")
+          echo "$changed"
+          if echo "$changed" | grep -qE '^(src/|tests/|evals/.*\.ts$|evals/stress/|evals/results/latest\.json$|data/|sandbox/|package(-lock)?\.json$|tsconfig\.json$|vitest\.config\.ts$|biome\.json$|\.nvmrc$|compose\.yaml$|\.github/workflows/|AGENTS\.md$|docs/architecture/)'; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  quality:
+    name: Lint, types, tests, coverage
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Unit tests with coverage thresholds (rules, job, prompt fingerprint, contracts, ADR citations)
+        run: npm run test:coverage
+
+  security:
+    name: Dependencies and secrets
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read # gitleaks lists the PR's commits to scan them
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Known vulnerabilities (high and above)
+        run: npm run audit
+      - name: No .env file tracked
+        run: |
+          tracked=$(git ls-files | grep -E '(^|/)\.env(\.[^/]+)?$' | grep -vE '\.env\.(example|dist|sample|template)$' || true)
+          if [ -n "$tracked" ]; then echo "::error::tracked secret files: $tracked"; exit 1; fi
+      - name: Secret scan of the full history
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  e2e:
+    name: Contract tests against the sandbox (and the evaluation on demand)
+    needs: [changes, quality]
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Start the sandbox
+        run: docker compose up -d --build --wait
+      - name: Contract tests (our clients and schemas against the real APIs)
+        run: npm run test:e2e
+      - name: Evaluation on the real model
+        if: github.event_name == 'workflow_dispatch' && inputs.eval
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          test -n "$ANTHROPIC_API_KEY" || { echo "::error::set the ANTHROPIC_API_KEY repository secret"; exit 1; }
+          npm run eval
+      - name: Sandbox logs
+        if: failure()
+        run: docker compose logs
+      - name: Stop the sandbox
+        if: always()
+        run: docker compose down

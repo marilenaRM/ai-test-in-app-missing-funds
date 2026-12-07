@@ -1,0 +1,165 @@
+openapi: 3.1.0
+info:
+  title: RefData (sandbox)
+  version: 1.0.0
+  description: |
+    Market reference data for funds and ETFs. Read-only.
+
+    RefData is shared by several teams and behaves like it:
+    - Rate limit: 3 requests per second per key, with bursts up to 5. Over the limit you get `429` with a `Retry-After` header.
+    - Any call can fail with `500 upstream_unavailable`. Retrying usually works.
+    - Some fields are `null` when RefData does not have the information.
+servers:
+  - url: http://localhost:4002
+security:
+  - apiKey: []
+paths:
+  /v1/instruments:
+    get:
+      summary: Look up instruments by exact ISIN
+      description: Returns an empty list when RefData does not know the ISIN. The ISIN must be in canonical form (12 uppercase characters, no spaces).
+      parameters:
+        - name: isin
+          in: query
+          required: true
+          schema: { type: string, example: FR0012345678 }
+      responses:
+        "200":
+          description: Matching instruments (zero or one)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Instrument" } }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+  /v1/instruments/search:
+    get:
+      summary: Search instruments by name
+      description: Fuzzy search on instrument names. The score only ranks results, it does not mean a match.
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string, minLength: 2 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 10, default: 5 }
+      responses:
+        "200":
+          description: Results, best first. Only results with a score of 0.3 or more are returned.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: "#/components/schemas/InstrumentSummary"
+                        - type: object
+                          properties:
+                            score: { type: number, minimum: 0, maximum: 1 }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+  /v1/instruments/{id}:
+    get:
+      summary: Get an instrument
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, example: ref_1a2b3c } }
+      responses:
+        "200":
+          description: The instrument
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Instrument" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+  /v1/fund-families/{id}/share-classes:
+    get:
+      summary: List the share classes of a fund
+      description: All instruments with this fund_family_id, including the one you started from.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, example: fam_1a2b3 } }
+      responses:
+        "200":
+          description: Share classes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/InstrumentSummary" } }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+components:
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: "Sandbox key: refdata-sandbox-key"
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    RateLimited:
+      description: Over the rate limit
+      headers:
+        Retry-After:
+          schema: { type: integer }
+          description: Seconds to wait before retrying
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+            details: {}
+    InstrumentSummary:
+      type: object
+      properties:
+        id: { type: string }
+        isin: { type: string }
+        name: { type: string }
+        share_class: { type: [string, "null"] }
+        asset_type: { $ref: "#/components/schemas/AssetType" }
+        status: { $ref: "#/components/schemas/Status" }
+    Instrument:
+      type: object
+      properties:
+        id: { type: string, example: ref_1a2b3c }
+        isin: { type: string, example: FR0012345678 }
+        name: { type: string, example: Valoris Actions Europe A EUR Acc }
+        share_class: { type: [string, "null"], example: A EUR Acc }
+        fund_family_id: { type: [string, "null"], description: "Shared by all share classes of a fund. Null for products without share classes." }
+        management_company: { type: [string, "null"] }
+        asset_type: { $ref: "#/components/schemas/AssetType" }
+        currency: { type: string, example: EUR }
+        distribution: { type: [string, "null"], enum: [acc, dist, null] }
+        domicile: { type: string, example: FR }
+        inception_date: { type: [string, "null"], format: date }
+        status: { $ref: "#/components/schemas/Status" }
+        liquidation_date: { type: [string, "null"], format: date }
+    AssetType:
+      type: string
+      enum: [fund, etf, structured_product, private_equity]
+    Status:
+      type: string
+      enum: [active, liquidated]

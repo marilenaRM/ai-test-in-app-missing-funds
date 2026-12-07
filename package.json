@@ -1,0 +1,42 @@
+{
+  "name": "missing-fund-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "job": "tsx src/job.ts",
+    "review": "tsx src/review.ts",
+    "eval": "tsx evals/run.ts",
+    "test": "vitest run --project unit",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "test:e2e": "vitest run --project e2e",
+    "test:coverage": "vitest run --project unit --coverage",
+    "eval:compare": "tsx evals/compare.ts",
+    "ci": "npm run lint && npm run typecheck && npm run test:coverage && npm run audit",
+    "audit": "npm audit --audit-level=high --omit=dev",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
+    "eval:stress": "tsx evals/stress.ts",
+    "eval:conflicts": "tsx evals/conflicts.ts",
+    "eval:questions": "tsx evals/questions.ts",
+    "eval:extraction": "tsx evals/extraction.ts",
+    "shadow:report": "tsx evals/shadow.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "dotenv": "^17.2.3",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "^22.18.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

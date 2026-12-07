@@ -1,0 +1,333 @@
+openapi: 3.1.0
+info:
+  title: Acme operations (sandbox)
+  version: 1.0.0
+  description: |
+    The operations side of Acme: the queue of client requests, the catalogue of instruments available in the app,
+    and proposals.
+
+    Two tokens, two roles:
+    - **Agent** (`acme-agent-token`): reads everything, creates and withdraws proposals. Cannot approve.
+    - **Reviewer** (`acme-reviewer-token`): reads everything, approves or rejects proposals. Cannot create them.
+
+    A proposal does nothing until a reviewer approves it. Approving executes it: an `add` creates the catalogue entry,
+    the client reply is sent, and the request moves to `resolved` (or `waiting_client` for `ask_client`).
+    Rejecting a proposal puts the request back to `open`.
+
+    State is in memory: restarting the service resets everything.
+
+    Lists are paginated: pass `next_cursor` back as `cursor` until it is `null`. At most 10 items per page.
+servers:
+  - url: http://localhost:4001
+security:
+  - bearer: []
+paths:
+  /v1/requests:
+    get:
+      summary: List client requests, oldest first
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: "#/components/schemas/RequestStatus" }
+        - name: client_id
+          in: query
+          description: Only the requests of this client
+          schema: { type: string }
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: A page of requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Request" } }
+                  next_cursor: { type: [string, "null"] }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+  /v1/requests/{id}:
+    get:
+      summary: Get a request, with its history
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The request
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Request" }
+        "404": { $ref: "#/components/responses/Error" }
+  /v1/requests/{id}/proposals:
+    post:
+      summary: Propose a decision for a request (agent token)
+      description: |
+        The request must be `open`: one pending proposal per request.
+
+        `Idempotency-Key` is required. Sending the same key with the same body returns the existing proposal
+        with status 200 and the header `Idempotent-Replayed: true`, whatever its status is now. The same key with a
+        different body is a `422`.
+
+        A key belongs to one proposal for good. After a reviewer rejects a proposal (or the agent withdraws it), the
+        request is `open` again, and a new proposal needs a new key: replaying the old one only returns the old proposal.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProposalInput" }
+      responses:
+        "201":
+          description: Proposal created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Proposal" }
+        "200":
+          description: Replay of a proposal created earlier with the same Idempotency-Key
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Proposal" }
+        "400": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+  /v1/proposals:
+    get:
+      summary: List proposals, oldest first
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string, enum: [pending, approved, rejected, withdrawn] }
+        - name: request_id
+          in: query
+          schema: { type: string }
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: A page of proposals
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Proposal" } }
+                  next_cursor: { type: [string, "null"] }
+  /v1/proposals/{id}:
+    get:
+      summary: Get a proposal
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The proposal
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Proposal" }
+        "404": { $ref: "#/components/responses/Error" }
+  /v1/proposals/{id}/withdraw:
+    post:
+      summary: Withdraw a pending proposal (agent token)
+      description: The request goes back to `open`, so a new proposal can be created.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Withdrawn
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Proposal" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+  /v1/proposals/{id}/approve:
+    post:
+      summary: Approve and execute a pending proposal (reviewer token)
+      description: |
+        Fails with `422 unknown_refdata_instrument` or `409 already_in_catalog` when an `add` cannot be executed.
+        The proposal then stays pending: reject it.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                note: { type: string, maxLength: 2000 }
+      responses:
+        "200":
+          description: Approved and executed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  proposal: { $ref: "#/components/schemas/Proposal" }
+                  request: { $ref: "#/components/schemas/Request" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+  /v1/proposals/{id}/reject:
+    post:
+      summary: Reject a pending proposal (reviewer token)
+      description: Nothing is executed and the request goes back to `open`.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                note: { type: string, maxLength: 2000 }
+      responses:
+        "200":
+          description: Rejected
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  proposal: { $ref: "#/components/schemas/Proposal" }
+                  request: { $ref: "#/components/schemas/Request" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+  /v1/catalog/instruments:
+    get:
+      summary: List or search the instruments available in Acme
+      description: Filter by exact `isin`, or search by name with `q` (results then carry a `score`, best first).
+      parameters:
+        - { name: isin, in: query, schema: { type: string } }
+        - { name: q, in: query, schema: { type: string } }
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: A page of catalogue instruments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/CatalogInstrument" } }
+                  next_cursor: { type: [string, "null"] }
+  /v1/catalog/instruments/{id}:
+    get:
+      summary: Get a catalogue instrument
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The catalogue instrument
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CatalogInstrument" }
+        "404": { $ref: "#/components/responses/Error" }
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      description: "Sandbox tokens: acme-agent-token (agent) and acme-reviewer-token (reviewer)"
+  parameters:
+    Cursor:
+      name: cursor
+      in: query
+      schema: { type: string }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 10, default: 10 }
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: object
+                properties:
+                  code: { type: string }
+                  message: { type: string }
+                  details: {}
+  schemas:
+    RequestStatus:
+      type: string
+      enum: [open, pending_review, waiting_client, resolved]
+    Request:
+      type: object
+      properties:
+        id: { type: string, example: req_1a2b3c }
+        created_at: { type: string, format: date-time }
+        channel: { type: string, enum: [app, email, chat] }
+        client:
+          type: object
+          properties:
+            id: { type: string }
+            first_name: { type: string }
+        message: { type: string, description: "Free text from the client, usually in French" }
+        status: { $ref: "#/components/schemas/RequestStatus" }
+        pending_proposal_id: { type: [string, "null"] }
+        resolution:
+          type: [object, "null"]
+          description: Set once a proposal is approved, for example {"type":"added","catalog_instrument_id":"cat_1a2b3c"}
+        history:
+          type: array
+          items:
+            type: object
+            properties:
+              at: { type: string, format: date-time }
+              type: { type: string, example: proposal_created }
+    Decision:
+      type: string
+      enum: [add, map, reject, ask_client, duplicate]
+      description: See docs/policy.md
+    ProposalInput:
+      type: object
+      required: [decision, rationale]
+      properties:
+        decision: { $ref: "#/components/schemas/Decision" }
+        refdata_instrument_id: { type: string, description: "Required for add" }
+        catalog_instrument_id: { type: string, description: "Required for map. Must exist in the catalogue." }
+        duplicate_of: { type: string, description: "Required for duplicate: the earlier request id" }
+        reason_code:
+          type: string
+          description: |
+            Required for reject: not_found, liquidated, unsupported_asset_type.
+            Required for ask_client: invalid_isin, ambiguous, not_identified, conflicting_information.
+        rationale: { type: string, maxLength: 2000, description: "Why, for the reviewer" }
+        client_reply: { type: string, maxLength: 2000, description: "Message sent to the client on approval, in their language. Required except for duplicate." }
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Optional. How sure the job is, shown to the reviewer. If you send it, explain in your README how it is computed.
+        evidence: { type: object, description: "Anything that helps the reviewer decide. At most 10 KB." }
+    Proposal:
+      allOf:
+        - $ref: "#/components/schemas/ProposalInput"
+        - type: object
+          properties:
+            id: { type: string, example: prop_0001 }
+            request_id: { type: string }
+            status: { type: string, enum: [pending, approved, rejected, withdrawn] }
+            created_at: { type: string, format: date-time }
+            reviewed_at: { type: [string, "null"], format: date-time }
+            review_note: { type: [string, "null"] }
+    CatalogInstrument:
+      type: object
+      properties:
+        id: { type: string, example: cat_1a2b3c }
+        isin: { type: string }
+        name: { type: string }
+        refdata_instrument_id: { type: string }
+        added_at: { type: string, format: date-time }
