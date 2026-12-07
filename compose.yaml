@@ -1,0 +1,32 @@
+name: missing-fund-sandbox
+
+x-sandbox: &sandbox
+  build: ./sandbox
+  image: missing-fund-sandbox
+  volumes:
+    - ./sandbox/data/${SANDBOX_DATASET:-default}:/data:ro
+    - ./logs:/logs
+  healthcheck:
+    test: ["CMD", "wget", "-qO-", "http://localhost:8080/health"]
+    interval: 2s
+    timeout: 2s
+    retries: 15
+
+services:
+  acme:
+    <<: *sandbox
+    environment:
+      SERVICE: acme
+      PORT: "8080"
+      REFDATA_CONSOLE_URL: http://localhost:${REFDATA_PORT:-4002}
+    ports:
+      - "${ACME_PORT:-4001}:8080"
+
+  refdata:
+    <<: *sandbox
+    environment:
+      SERVICE: refdata
+      PORT: "8080"
+      ACME_CONSOLE_URL: http://localhost:${ACME_PORT:-4001}
+    ports:
+      - "${REFDATA_PORT:-4002}:8080"

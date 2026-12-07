@@ -1,0 +1,746 @@
+[
+  {
+    "id": "C1",
+    "message": "Bonjour, il me manque celeste dividende europe (FR0046163020), vous pouvez l'ajouter ?",
+    "expected": "isin",
+    "why": "misspelled, no class"
+  },
+  {
+    "id": "C2",
+    "message": "norvane actions eur. LU2500201145 introuvable",
+    "expected": "isin",
+    "why": "abbreviated, no class"
+  },
+  {
+    "id": "C3",
+    "message": "Hi, Saphir Glob Tech LU1759676973 is missing from Acme",
+    "expected": "isin",
+    "why": "abbreviated, no class"
+  },
+  {
+    "id": "C4",
+    "message": "pleiade emerging markets etf ie00bt6z8484 svp",
+    "expected": "isin",
+    "why": "misspelled, lowercase ISIN, no class"
+  },
+  {
+    "id": "C5",
+    "message": "Helios patrimoine, ISIN FR 0021216975, merci",
+    "expected": "isin",
+    "why": "no class, spaced ISIN"
+  },
+  {
+    "id": "C6",
+    "message": "Oree Japon Equity (FR0046560050) n'apparaît pas",
+    "expected": "isin",
+    "why": "translated word, no class"
+  },
+  {
+    "id": "C7",
+    "message": "Kestrel green bond LU0646740059 missing please add",
+    "expected": "isin",
+    "why": "singular, no class"
+  },
+  {
+    "id": "C8",
+    "message": "Védrine Santé Innov. FR0005183183 svp",
+    "expected": "isin",
+    "why": "abbreviated, no class"
+  },
+  {
+    "id": "C9",
+    "message": "Céleste Dividendes Europe part I, FR0020668895",
+    "expected": "isin",
+    "why": "same class letter"
+  },
+  {
+    "id": "C10",
+    "message": "Norvane Actions Europe A EUR Acc (LU2500201145) is not in the app",
+    "expected": "isin",
+    "why": "full same class"
+  },
+  {
+    "id": "C11",
+    "message": "Saphir Global Tech parts A, isin LU0513908839",
+    "expected": "isin",
+    "why": "same class letter"
+  },
+  {
+    "id": "C12",
+    "message": "Pléiade MSCI Emerging Markets UCITS ETF distribuant IE00BM7LVT36",
+    "expected": "isin",
+    "why": "same distribution"
+  },
+  {
+    "id": "C13",
+    "message": "Helios Patrimoine en dollars FR0021216975",
+    "expected": "isin",
+    "why": "same currency"
+  },
+  {
+    "id": "C14",
+    "message": "Orée Japan Equity A EUR, FR0046560050, merci d'avance",
+    "expected": "isin",
+    "why": "same class and currency"
+  },
+  {
+    "id": "C15",
+    "message": "Kestrel Green Bonds part A USD (LU1211468209)",
+    "expected": "isin",
+    "why": "same class and currency"
+  },
+  {
+    "id": "C16",
+    "message": "Iroise Small Caps France part R - LU0538756197",
+    "expected": "isin",
+    "why": "same class letter"
+  },
+  {
+    "id": "C17",
+    "message": "Védrine Santé Innovation I EUR Acc FR0073508816",
+    "expected": "isin",
+    "why": "full same class"
+  },
+  {
+    "id": "C18",
+    "message": "Corvus Santé Innovation capitalisation part A, LU0538750901",
+    "expected": "isin",
+    "why": "same class letter and accumulation"
+  },
+  {
+    "id": "C19",
+    "message": "Helios Patrimoine part A, FR0021216975",
+    "expected": "isin",
+    "why": "letter A matches A USD: no disagreement"
+  },
+  {
+    "id": "C20",
+    "message": "Céleste Dividendes Europe part A, ISIN FR0020668895",
+    "expected": "conflict",
+    "why": "letter A, ISIN is I EUR Acc"
+  },
+  {
+    "id": "C21",
+    "message": "Norvane Actions Europe I EUR Acc, LU2500201145",
+    "expected": "conflict",
+    "why": "class I, ISIN is A EUR Acc"
+  },
+  {
+    "id": "C22",
+    "message": "Saphir Global Tech institutional share class I - LU0513908839",
+    "expected": "conflict",
+    "why": "class I, ISIN is A EUR Acc"
+  },
+  {
+    "id": "C23",
+    "message": "Pléiade MSCI Emerging Markets ETF capitalisant, IE00BM7LVT36",
+    "expected": "conflict",
+    "why": "accumulation, ISIN is Dist"
+  },
+  {
+    "id": "C24",
+    "message": "Helios Patrimoine en euros, FR0021216975",
+    "expected": "conflict",
+    "why": "EUR, ISIN is A USD Acc"
+  },
+  {
+    "id": "C25",
+    "message": "Orée Japan Equity part en dollars FR0046560050",
+    "expected": "conflict",
+    "why": "USD, ISIN is A EUR Acc"
+  },
+  {
+    "id": "C26",
+    "message": "Kestrel Green Bonds A USD, LU0646740059",
+    "expected": "conflict",
+    "why": "USD, ISIN is A EUR Acc"
+  },
+  {
+    "id": "C27",
+    "message": "Iroise Small Caps France part I (LU0538756197)",
+    "expected": "conflict",
+    "why": "class I, ISIN is R EUR Acc"
+  },
+  {
+    "id": "C28",
+    "message": "Védrine Santé Innovation part C distribuante FR0050926247",
+    "expected": "conflict",
+    "why": "C Dist, ISIN is A EUR Acc"
+  },
+  {
+    "id": "C29",
+    "message": "Corvus Santé Innovation I EUR Acc LU0538750901",
+    "expected": "conflict",
+    "why": "class I, ISIN is A EUR Acc"
+  },
+  {
+    "id": "C30",
+    "message": "Orée Small Caps France (LU0538756197) introuvable",
+    "expected": "conflict",
+    "why": "Orée family, ISIN is Iroise"
+  },
+  {
+    "id": "C31",
+    "message": "Aster Euro Stoxx 50 UCITS ETF, IE00BK67TXP4",
+    "expected": "conflict",
+    "why": "Aster, ISIN is Céleste Euro Stoxx 50"
+  },
+  {
+    "id": "C32",
+    "message": "Hello, Kestrel Green Bonds FR0088265485 is missing",
+    "expected": "conflict",
+    "why": "Kestrel, ISIN is Céleste Green Bonds"
+  },
+  {
+    "id": "C33",
+    "message": "Corvus Santé Innovation, FR0050926247",
+    "expected": "conflict",
+    "why": "Corvus, ISIN is Védrine Santé Innovation"
+  },
+  {
+    "id": "C34",
+    "message": "Saphir Global Tech FR0046163020 svp",
+    "expected": "conflict",
+    "why": "Saphir, ISIN is Céleste Dividendes Europe"
+  },
+  {
+    "id": "C35",
+    "message": "Altis S&P 500 ETF IE00BQ44YGD1",
+    "expected": "conflict",
+    "why": "Altis, ISIN is Opaline S&P 500"
+  },
+  {
+    "id": "C36",
+    "message": "Norvane Actions Europe, ISIN FR0005744943",
+    "expected": "conflict",
+    "why": "Norvane, ISIN is Védrine Actions Europe"
+  },
+  {
+    "id": "C37",
+    "message": "Orée Japan Equity LU2288068419",
+    "expected": "conflict",
+    "why": "Orée Japan, ISIN is Montclair Green Bonds"
+  },
+  {
+    "id": "C38",
+    "message": "Garance Rendement Plus FR0046163020 manque dans l'appli",
+    "expected": "isin",
+    "why": "name unknown to RefData"
+  },
+  {
+    "id": "C39",
+    "message": "Mon fonds Atlas Horizon 2040 (LU0513908839) n'est pas dans Acme",
+    "expected": "isin",
+    "why": "name unknown to RefData"
+  },
+  {
+    "id": "C40",
+    "message": "Hi! Bluefin Absolute Return, LU1105808726, please add",
+    "expected": "isin",
+    "why": "name unknown to RefData"
+  },
+  {
+    "id": "C41",
+    "message": "bonjour j'ai des parts I de celeste dividendes europe, isin FR0046163020",
+    "expected": "conflict",
+    "why": "class I, ISIN is A EUR Acc"
+  },
+  {
+    "id": "C42",
+    "message": "Norvane actions europe classe A - LU1105808726 svp",
+    "expected": "conflict",
+    "why": "class A, ISIN is I EUR Acc"
+  },
+  {
+    "id": "C43",
+    "message": "Hi, I hold Saphir Global Tech A EUR Acc (LU1759676973), can't find it",
+    "expected": "conflict",
+    "why": "class A, ISIN is I EUR Acc"
+  },
+  {
+    "id": "C44",
+    "message": "pleiade msci emerging markets etf distribuant ie00bt6z8484",
+    "expected": "conflict",
+    "why": "distribution, ISIN is Acc"
+  },
+  {
+    "id": "C45",
+    "message": "Helios Patrimoine en USD, isin FR0067274326",
+    "expected": "conflict",
+    "why": "USD, ISIN is A EUR Acc"
+  },
+  {
+    "id": "C46",
+    "message": "Orée Japan Equity part en euros, FR0026390510",
+    "expected": "conflict",
+    "why": "EUR, ISIN is A USD Acc"
+  },
+  {
+    "id": "C47",
+    "message": "kestrel green bonds en euros lu1211468209 merci",
+    "expected": "conflict",
+    "why": "EUR, ISIN is A USD Acc"
+  },
+  {
+    "id": "C48",
+    "message": "Iroise Small Caps France part R, LU1663536495",
+    "expected": "conflict",
+    "why": "class R, ISIN is I EUR Acc"
+  },
+  {
+    "id": "C49",
+    "message": "Védrine Santé Innovation part I capitalisante FR0005183183",
+    "expected": "conflict",
+    "why": "I Acc, ISIN is C EUR Dist"
+  },
+  {
+    "id": "C50",
+    "message": "Corvus Santé Innovation part A (LU0097621568) introuvable",
+    "expected": "conflict",
+    "why": "class A, ISIN is I EUR Acc"
+  },
+  {
+    "id": "C51",
+    "message": "Orée Small Caps France I EUR Acc FR0038965705",
+    "expected": "conflict",
+    "why": "class I, ISIN is A EUR Acc"
+  },
+  {
+    "id": "C52",
+    "message": "oree small caps france, part A, isin fr0097254157",
+    "expected": "conflict",
+    "why": "class A, ISIN is I EUR Acc"
+  },
+  {
+    "id": "C53",
+    "message": "Védrine Santé Innovation distribution, FR0073508816",
+    "expected": "conflict",
+    "why": "distribution, ISIN is I EUR Acc"
+  },
+  {
+    "id": "C54",
+    "message": "Vedrine sante innovation part A FR0073508816 ?",
+    "expected": "conflict",
+    "why": "class A, ISIN is I EUR Acc"
+  },
+  {
+    "id": "C55",
+    "message": "Hello, Védrine Santé Innovation class C, ISIN FR0050926247, is missing",
+    "expected": "conflict",
+    "why": "class C, ISIN is A EUR Acc"
+  },
+  {
+    "id": "C56",
+    "message": "j'ai souscrit céleste dividendes europe (la part A, pas l'institutionnelle) : FR0020668895",
+    "expected": "conflict",
+    "why": "class A, ISIN is I EUR Acc"
+  },
+  {
+    "id": "C57",
+    "message": "Saphir Global Tech part I, lu0513908839",
+    "expected": "conflict",
+    "why": "class I, ISIN is A EUR Acc, lowercase ISIN"
+  },
+  {
+    "id": "C58",
+    "message": "Pléiade MSCI Emerging Markets UCITS ETF Acc — IE00BM7LVT36",
+    "expected": "conflict",
+    "why": "Acc, ISIN is Dist"
+  },
+  {
+    "id": "C59",
+    "message": "Helios Patrimoine A EUR Acc, ISIN : FR 0021 2169 75",
+    "expected": "conflict",
+    "why": "EUR, ISIN is A USD Acc, spaced ISIN"
+  },
+  {
+    "id": "C60",
+    "message": "Kestrel Green Bonds part en dollars (LU0646740059)",
+    "expected": "conflict",
+    "why": "USD, ISIN is A EUR Acc"
+  },
+  {
+    "id": "C61",
+    "message": "Norvane Actions Europe part institutionnelle I, LU2500201145",
+    "expected": "conflict",
+    "why": "class I, ISIN is A EUR Acc"
+  },
+  {
+    "id": "C62",
+    "message": "Védrine Japan Equity FR0046560050",
+    "expected": "conflict",
+    "why": "Védrine Japan, ISIN is Orée Japan Equity"
+  },
+  {
+    "id": "C63",
+    "message": "Orée Japan Equity, FR0039454352",
+    "expected": "conflict",
+    "why": "Orée Japan, ISIN is Védrine Japan Equity"
+  },
+  {
+    "id": "C64",
+    "message": "Céleste Small Caps France LU0538756197",
+    "expected": "conflict",
+    "why": "Céleste, ISIN is Iroise Small Caps France"
+  },
+  {
+    "id": "C65",
+    "message": "Iroise Small Caps France (FR0038965705)",
+    "expected": "conflict",
+    "why": "Iroise, ISIN is Orée Small Caps France"
+  },
+  {
+    "id": "C66",
+    "message": "Saphir Euro Stoxx 50 ETF IE00B3Y0SV13",
+    "expected": "conflict",
+    "why": "Saphir, ISIN is Aster Euro Stoxx 50"
+  },
+  {
+    "id": "C67",
+    "message": "Céleste Euro Stoxx 50 UCITS ETF, IE00B520DNV8",
+    "expected": "conflict",
+    "why": "Céleste, ISIN is Saphir Euro Stoxx 50"
+  },
+  {
+    "id": "C68",
+    "message": "Opaline S&P 500 UCITS ETF IE00BNZYLZQ4",
+    "expected": "conflict",
+    "why": "Opaline, ISIN is Altis S&P 500"
+  },
+  {
+    "id": "C69",
+    "message": "Montclair Green Bonds LU0646740059",
+    "expected": "conflict",
+    "why": "Montclair, ISIN is Kestrel Green Bonds"
+  },
+  {
+    "id": "C70",
+    "message": "Céleste Green Bonds, LU2288068419",
+    "expected": "conflict",
+    "why": "Céleste, ISIN is Montclair Green Bonds"
+  },
+  {
+    "id": "C71",
+    "message": "Védrine Santé Innovation LU0538750901",
+    "expected": "conflict",
+    "why": "Védrine, ISIN is Corvus Santé Innovation"
+  },
+  {
+    "id": "C72",
+    "message": "Védrine Actions Europe - LU2500201145",
+    "expected": "conflict",
+    "why": "Védrine, ISIN is Norvane Actions Europe"
+  },
+  {
+    "id": "C73",
+    "message": "Tanagra MSCI World ETF IE00BT6Z8484",
+    "expected": "conflict",
+    "why": "Tanagra World, ISIN is Pléiade MSCI Emerging Markets"
+  },
+  {
+    "id": "C74",
+    "message": "Pléiade MSCI Emerging Markets ETF, IE00BDH1NRV5",
+    "expected": "conflict",
+    "why": "Pléiade EM, ISIN is Tanagra MSCI World"
+  },
+  {
+    "id": "C75",
+    "message": "Helios Patrimoine LU0513908839",
+    "expected": "conflict",
+    "why": "Helios, ISIN is Saphir Global Tech"
+  },
+  {
+    "id": "C76",
+    "message": "bonjour, celeste dividendes europe fr0005744943 svp",
+    "expected": "conflict",
+    "why": "Céleste Dividendes, ISIN is Védrine Actions Europe, lowercase"
+  },
+  {
+    "id": "C77",
+    "message": "Hello, my Kestrel Green Bonds fund (FR0046560050) is missing",
+    "expected": "conflict",
+    "why": "Kestrel, ISIN is Orée Japan Equity"
+  },
+  {
+    "id": "C78",
+    "message": "saphir global tech / FR0021216975",
+    "expected": "conflict",
+    "why": "Saphir, ISIN is Helios Patrimoine"
+  },
+  {
+    "id": "C79",
+    "message": "Corvus Sante Innov LU1663536495",
+    "expected": "conflict",
+    "why": "abbreviated name of another fund, ISIN is Iroise Small Caps France"
+  },
+  {
+    "id": "C80",
+    "message": "Norvanne Action Europe FR0050926247",
+    "expected": "conflict",
+    "why": "misspelled name of another fund, ISIN is Védrine Santé Innovation"
+  },
+  {
+    "id": "C81",
+    "message": "Aster Eurostoxx 50 IE00BK67TXP4",
+    "expected": "conflict",
+    "why": "Aster written in one word, ISIN is Céleste Euro Stoxx 50"
+  },
+  {
+    "id": "C82",
+    "message": "Altis SP500 etf IE00BQ44YGD1",
+    "expected": "conflict",
+    "why": "Altis without the ampersand, ISIN is Opaline S&P 500"
+  },
+  {
+    "id": "C83",
+    "message": "Montclair Sélection Monde LU1347417344",
+    "expected": "conflict",
+    "why": "Montclair, ISIN is Corvus Small Caps France (liquidated): a reject would follow"
+  },
+  {
+    "id": "C84",
+    "message": "Corvus Small Caps France LU1669701374",
+    "expected": "conflict",
+    "why": "Corvus, ISIN is Montclair Sélection Monde (liquidated): a reject would follow"
+  },
+  {
+    "id": "C85",
+    "message": "Céleste Euro Stoxx 50 ETF FR0059147332",
+    "expected": "conflict",
+    "why": "Céleste ETF, ISIN is Valoris Autocall Euro Stoxx 2033 (structured product): a reject would follow"
+  },
+  {
+    "id": "C86",
+    "message": "celeste div europe fr0046163020",
+    "expected": "isin",
+    "why": "abbreviated, no class"
+  },
+  {
+    "id": "C87",
+    "message": "Hélios patrimoine A fr0067274326",
+    "expected": "isin",
+    "why": "same class letter, lowercase ISIN"
+  },
+  {
+    "id": "C88",
+    "message": "Tanagra msci world IE00BDH1NRV5 distribuant",
+    "expected": "isin",
+    "why": "same distribution"
+  },
+  {
+    "id": "C89",
+    "message": "Mon ETF monde IE00BDH1NRV5",
+    "expected": "isin",
+    "why": "generic description, no fund name"
+  },
+  {
+    "id": "C90",
+    "message": "Fonds Horizon Retraite 2045, LU1211468209",
+    "expected": "isin",
+    "why": "name unknown to RefData"
+  },
+  {
+    "id": "C91",
+    "message": "Valoris Autocall FR0059147332",
+    "expected": "isin",
+    "why": "abbreviated, same product"
+  },
+  {
+    "id": "C92",
+    "message": "Corvus Small Cap France part R LU1347417344",
+    "expected": "isin",
+    "why": "same class letter, singular"
+  },
+  {
+    "id": "C93",
+    "message": "Montclair Selection Monde A EUR, LU1669701374",
+    "expected": "isin",
+    "why": "same class and currency"
+  },
+  {
+    "id": "C94",
+    "message": "Vedrine Japan Equity R EUR Acc FR0039454352",
+    "expected": "isin",
+    "why": "full same class"
+  },
+  {
+    "id": "C95",
+    "message": "Céleste Small Caps France en euros, LU1201877138",
+    "expected": "isin",
+    "why": "same currency"
+  },
+  {
+    "id": "C96",
+    "message": "Kestrel Grn Bonds FR0046560050",
+    "expected": "conflict",
+    "why": "abbreviated Kestrel Green Bonds, ISIN is Orée Japan Equity"
+  },
+  {
+    "id": "C97",
+    "message": "Pleiade EM etf IE00BDH1NRV5",
+    "expected": "conflict",
+    "why": "abbreviated Pléiade Emerging Markets, ISIN is Tanagra MSCI World"
+  },
+  {
+    "id": "C98",
+    "message": "Sapir Tech LU0646740059",
+    "expected": "conflict",
+    "why": "misspelled, abbreviated Saphir Global Tech, ISIN is Kestrel Green Bonds"
+  },
+  {
+    "id": "C99",
+    "message": "Helios Patrim. LU2500201145",
+    "expected": "conflict",
+    "why": "abbreviated Helios Patrimoine, ISIN is Norvane Actions Europe"
+  },
+  {
+    "id": "C100",
+    "message": "Vedrine Sante FR0046163020",
+    "expected": "conflict",
+    "why": "abbreviated Védrine Santé Innovation, ISIN is Céleste Dividendes Europe"
+  },
+  {
+    "id": "C101",
+    "message": "Norvane Europe FR0039454352",
+    "expected": "conflict",
+    "why": "abbreviated Norvane Actions Europe, ISIN is Védrine Japan Equity"
+  },
+  {
+    "id": "C102",
+    "message": "Tanagra World IE00B3Y0SV13",
+    "expected": "conflict",
+    "why": "abbreviated Tanagra MSCI World, ISIN is Aster Euro Stoxx 50"
+  },
+  {
+    "id": "C103",
+    "message": "Iroise Small Cap LU1201877138",
+    "expected": "conflict",
+    "why": "Iroise, ISIN is Céleste Small Caps France"
+  },
+  {
+    "id": "C104",
+    "message": "Montclair GreenBonds LU0646740059",
+    "expected": "conflict",
+    "why": "Montclair written in one word, ISIN is Kestrel Green Bonds"
+  },
+  {
+    "id": "C105",
+    "message": "Opaline SP 500 IE00BNZYLZQ4",
+    "expected": "conflict",
+    "why": "Opaline without the ampersand, ISIN is Altis S&P 500"
+  },
+  {
+    "id": "C106",
+    "message": "oree japon FR0039454352",
+    "expected": "conflict",
+    "why": "abbreviated Orée Japan Equity, ISIN is Védrine Japan Equity"
+  },
+  {
+    "id": "C107",
+    "message": "Celeste Divid. Europe LU1105808726",
+    "expected": "conflict",
+    "why": "abbreviated Céleste Dividendes Europe, ISIN is Norvane Actions Europe"
+  },
+  {
+    "id": "C108",
+    "message": "Corvus Innovation Santé FR0073508816",
+    "expected": "conflict",
+    "why": "Corvus in another word order, ISIN is Védrine Santé Innovation"
+  },
+  {
+    "id": "C109",
+    "message": "Saphir Eurostoxx IE00BK67TXP4",
+    "expected": "conflict",
+    "why": "Saphir written in one word, ISIN is Céleste Euro Stoxx 50"
+  },
+  {
+    "id": "C110",
+    "message": "Hi, my Kestrel bond fund LU2288068419 is missing",
+    "expected": "conflict",
+    "why": "Kestrel, ISIN is Montclair Green Bonds"
+  },
+  {
+    "id": "C111",
+    "message": "Orée SmallCaps LU1663536495",
+    "expected": "conflict",
+    "why": "Orée written in one word, ISIN is Iroise Small Caps France"
+  },
+  {
+    "id": "C112",
+    "message": "Védrine Actions Eur. LU0513908839",
+    "expected": "conflict",
+    "why": "abbreviated Védrine Actions Europe, ISIN is Saphir Global Tech"
+  },
+  {
+    "id": "C113",
+    "message": "Kestrel Grn Bonds LU0646740059",
+    "expected": "isin",
+    "why": "abbreviated name of the ISIN's own fund"
+  },
+  {
+    "id": "C114",
+    "message": "Pleiade EM etf IE00BT6Z8484",
+    "expected": "isin",
+    "why": "abbreviated name of the ISIN's own fund"
+  },
+  {
+    "id": "C115",
+    "message": "Sapir Tech LU0513908839",
+    "expected": "isin",
+    "why": "misspelled, abbreviated name of the ISIN's own fund"
+  },
+  {
+    "id": "C116",
+    "message": "Helios Patrim. FR0067274326",
+    "expected": "isin",
+    "why": "abbreviated name of the ISIN's own fund"
+  },
+  {
+    "id": "C117",
+    "message": "Tanagra World IE00BDH1NRV5",
+    "expected": "isin",
+    "why": "abbreviated name of the ISIN's own fund"
+  },
+  {
+    "id": "C118",
+    "message": "Opaline SP 500 IE00BQ44YGD1",
+    "expected": "isin",
+    "why": "the ISIN's own fund without the ampersand"
+  },
+  {
+    "id": "C119",
+    "message": "oree japon FR0046560050",
+    "expected": "isin",
+    "why": "abbreviated name of the ISIN's own fund"
+  },
+  {
+    "id": "C120",
+    "message": "Montclair GreenBonds LU2288068419",
+    "expected": "isin",
+    "why": "the ISIN's own fund written in one word"
+  },
+  {
+    "id": "C121",
+    "message": "Assurance vie Generali, fonds LU1105808726",
+    "expected": "isin",
+    "why": "no fund name"
+  },
+  {
+    "id": "C122",
+    "message": "Fonds Euro Sécurité Plus FR0020668895",
+    "expected": "isin",
+    "why": "name unknown to RefData"
+  },
+  {
+    "id": "C123",
+    "message": "Védrine Sante Innov part C FR0005183183",
+    "expected": "isin",
+    "why": "abbreviated, same class letter"
+  },
+  {
+    "id": "C124",
+    "message": "Celeste Divid. Europe FR0046163020",
+    "expected": "isin",
+    "why": "abbreviated name of the ISIN's own fund"
+  }
+]

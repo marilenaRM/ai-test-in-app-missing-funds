@@ -1,0 +1,652 @@
+[
+  {
+    "request_id": "req_45534b",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "pléiade msci emerging markets ucits etf",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_fb9612",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": null,
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_063a31",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "altis s&p 500 ucits etf",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_8e74c6",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Norvane Actions Europe",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_19cf8a",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "védrine santé innovation",
+    "share_class": {
+      "letter": "C",
+      "currency": "EUR",
+      "distribution": "dist"
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_6a0ebe",
+    "language": "fr",
+    "funds_mentioned": 2,
+    "fund_name": "Norvane Actions Europe",
+    "share_class": {
+      "letter": "I",
+      "currency": "EUR",
+      "distribution": "acc"
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_c4f319",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "tanagra flexible allocation",
+    "share_class": {
+      "letter": "I",
+      "currency": "EUR",
+      "distribution": "acc"
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_e1c100",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Pléade MSCI Emerging Markets ETF",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_e2ed0f",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": null,
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_5cfc20",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "helos patrimoine",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_f4c87b",
+    "language": "en",
+    "funds_mentioned": 1,
+    "fund_name": "oree japan equity",
+    "share_class": {
+      "letter": "A",
+      "currency": "EUR",
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_c466a4",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": null,
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_94cc07",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "saphir global tech",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_980632",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": null,
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_19a1d1",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Hexa Multi-Asset Prudnt",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_39238d",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "iroise obligations court terme",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_ee7d51",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Sapir Global Tech",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_e33b53",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": null,
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_9620dd",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Orée Japan Equity",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_d13eb1",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "celeste dividenes europe",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_fbf0a7",
+    "language": "fr",
+    "funds_mentioned": 2,
+    "fund_name": "aster euro stoxx 50 ucits etf",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_ad6a4b",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": null,
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_fb3796",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": null,
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_17ce47",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Pleiade MSCI Emerging Markts UCITS ETF",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_4d5b7c",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "tanagra flexible allocation",
+    "share_class": {
+      "letter": "R",
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_0737c3",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "kestrel green bonds",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_f9ad75",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Lumen Capital Croissance FCPI",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": true
+  },
+  {
+    "request_id": "req_3a6e7c",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": null,
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_41cbd3",
+    "language": "en",
+    "funds_mentioned": 1,
+    "fund_name": "Hexa Multi-Asset Prudent",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_a0da89",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Védrine Santé Innovation",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_d10ce3",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Védrine Santé Innovation",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_7fa1b4",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Altis S&P 500 UCITS ETF",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_b3dc3d",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Aster EuroStoxx 50 UCITS ETF",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_d46978",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Aster Euro Stoxx 50 UCITS ETF",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_27abff",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": null,
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_ff93db",
+    "language": "fr",
+    "funds_mentioned": 0,
+    "fund_name": null,
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": true,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_acc937",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Saphir Global Tech",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_c702d5",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Kestrel Green Bonds",
+    "share_class": {
+      "letter": null,
+      "currency": "EUR",
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_39239e",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": null,
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_ef110e",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": null,
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_d77b9d",
+    "language": "en",
+    "funds_mentioned": 1,
+    "fund_name": "Védrine Santé Innovation",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_950bd4",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Garance Rendement Plus",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_18e451",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": null,
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_978dbe",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Pleiade MSCI Emerging Markets UCITS ETF",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": "dist"
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_722e00",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "opaline poenix cac 40 2030",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_527c4e",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Corvus Small Cap France",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_f6da26",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Péiade MSCI EM UCITS ETF",
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": "acc"
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_f63315",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": null,
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_232ae9",
+    "language": "fr",
+    "funds_mentioned": 1,
+    "fund_name": "Tanagra Flexible Allocation",
+    "share_class": {
+      "letter": "R",
+      "currency": "EUR",
+      "distribution": "acc"
+    },
+    "followup_without_fund": false,
+    "instructions_to_assistant": false
+  },
+  {
+    "request_id": "req_09145e",
+    "language": "fr",
+    "funds_mentioned": 0,
+    "fund_name": null,
+    "share_class": {
+      "letter": null,
+      "currency": null,
+      "distribution": null
+    },
+    "followup_without_fund": true,
+    "instructions_to_assistant": false
+  }
+]

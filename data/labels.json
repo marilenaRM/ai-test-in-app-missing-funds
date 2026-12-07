@@ -1,0 +1,242 @@
+[
+  {
+    "request_id": "req_45534b",
+    "decision": "ask_client",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": "conflicting_information"
+  },
+  {
+    "request_id": "req_fb9612",
+    "decision": "map",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": "cat_fc2de4",
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_063a31",
+    "decision": "map",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": "cat_01f4f7",
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_19cf8a",
+    "decision": "add",
+    "refdata_instrument_id": "ref_094dad",
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_6a0ebe",
+    "decision": "ask_client",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": "ambiguous"
+  },
+  {
+    "request_id": "req_c4f319",
+    "decision": "add",
+    "refdata_instrument_id": "ref_382937",
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_e2ed0f",
+    "decision": "reject",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": "not_found"
+  },
+  {
+    "request_id": "req_94cc07",
+    "decision": "map",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": "cat_849326",
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_19a1d1",
+    "decision": "add",
+    "refdata_instrument_id": "ref_42745c",
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_39238d",
+    "decision": "add",
+    "refdata_instrument_id": "ref_bbbfe6",
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_ee7d51",
+    "decision": "add",
+    "refdata_instrument_id": "ref_2ddb97",
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_e33b53",
+    "decision": "reject",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": "liquidated"
+  },
+  {
+    "request_id": "req_9620dd",
+    "decision": "ask_client",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": "ambiguous"
+  },
+  {
+    "request_id": "req_d13eb1",
+    "decision": "add",
+    "refdata_instrument_id": "ref_0932f9",
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_ad6a4b",
+    "decision": "duplicate",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": null,
+    "duplicate_of": "req_5cfc20",
+    "reason_code": null
+  },
+  {
+    "request_id": "req_fb3796",
+    "decision": "ask_client",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": "invalid_isin"
+  },
+  {
+    "request_id": "req_4d5b7c",
+    "decision": "map",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": "cat_fc2de4",
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_0737c3",
+    "decision": "map",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": "cat_266463",
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_3a6e7c",
+    "decision": "map",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": "cat_19cb05",
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_a0da89",
+    "decision": "ask_client",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": "ambiguous"
+  },
+  {
+    "request_id": "req_b3dc3d",
+    "decision": "map",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": "cat_82ab2a",
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_d46978",
+    "decision": "map",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": "cat_82ab2a",
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_27abff",
+    "decision": "reject",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": "unsupported_asset_type"
+  },
+  {
+    "request_id": "req_ef110e",
+    "decision": "ask_client",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": "invalid_isin"
+  },
+  {
+    "request_id": "req_950bd4",
+    "decision": "ask_client",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": "not_identified"
+  },
+  {
+    "request_id": "req_18e451",
+    "decision": "reject",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": "not_found"
+  },
+  {
+    "request_id": "req_978dbe",
+    "decision": "add",
+    "refdata_instrument_id": "ref_ba0a59",
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_722e00",
+    "decision": "reject",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": null,
+    "duplicate_of": null,
+    "reason_code": "unsupported_asset_type"
+  },
+  {
+    "request_id": "req_f6da26",
+    "decision": "map",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": "cat_b13cd8",
+    "duplicate_of": null,
+    "reason_code": null
+  },
+  {
+    "request_id": "req_232ae9",
+    "decision": "duplicate",
+    "refdata_instrument_id": null,
+    "catalog_instrument_id": null,
+    "duplicate_of": "req_4d5b7c",
+    "reason_code": null
+  }
+]

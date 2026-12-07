@@ -1,0 +1,5 @@
+#!/bin/sh
+# Before every commit (ADR 0010): lint, type-check, unit tests. The CI repeats it.
+set -e
+echo "pre-commit: npm run check"
+npm run check

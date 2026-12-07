@@ -1,0 +1,18 @@
+# Keeps SHA-pinned actions and npm dependencies current (ADR 0010): a pin nobody updates
+# trades one risk (a moved tag) for another (a known vulnerability).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dev-dependencies:
+        dependency-type: development
