@@ -1,7 +1,8 @@
 # Mettre en production une application intégrant une IA
 
 Guide générique, indépendant du fournisseur de modèle. Version éditable :
-[doc Claude](https://claude.ai/artifact/TwCTRHFMKiPQYd1Uyrhp37).
+[doc Claude](https://claude.ai/artifact/TwCTRHFMKiPQYd1Uyrhp37). English version:
+[ai-production-guide.en.md](ai-production-guide.en.md).
 
 ## Vue d'ensemble
 
