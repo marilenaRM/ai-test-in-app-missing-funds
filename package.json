@@ -25,7 +25,8 @@
     "eval:conflicts": "tsx evals/conflicts.ts",
     "eval:questions": "tsx evals/questions.ts",
     "eval:extraction": "tsx evals/extraction.ts",
-    "shadow:report": "tsx evals/shadow.ts"
+    "shadow:report": "tsx evals/shadow.ts",
+    "eval:search-recall": "tsx evals/search-recall.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0",
