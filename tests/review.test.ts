@@ -47,7 +47,16 @@ async function start(inCatalog = false) {
               review_note: "Approved automatically by the job",
             } as Proposal,
           ]
-        : [{ ...proposal, id: "prop_2", decision: "ask_client", created_at: "a" } as Proposal, proposal],
+        : [
+            {
+              ...proposal,
+              id: "prop_2",
+              decision: "ask_client",
+              created_at: "a",
+              evidence: { path: "isin_name_conflict", flags: [], refdata: "No RefData instrument for FR0043956749" },
+            } as Proposal,
+            { ...proposal, evidence: { ...proposal.evidence, earlier_requests: ["req_0: Other Fund (LU0646740059)"] } },
+          ],
     request: async () => request,
     catalogByIsin: async () => (inCatalog ? { id: "cat_9", isin: "FR0072669924", name: "Fund", refdata_instrument_id: "t_1" } : undefined),
     approve: async (id) => {
@@ -81,6 +90,9 @@ describe("review screen", () => {
     expect(html).toContain("Bonjour Pauline");
     expect(html).toContain("&lt;script&gt;");
     expect(html).not.toContain("<script>alert");
+    // Searches that found nothing are shown, not left out.
+    expect(html).toContain("No RefData instrument for FR0043956749");
+    expect(html).toContain("req_0: Other Fund (LU0646740059)");
   });
 
   it("lists a request a person rejected and the job left alone, so someone answers it by hand", async () => {

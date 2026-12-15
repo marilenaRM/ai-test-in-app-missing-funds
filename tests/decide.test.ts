@@ -92,6 +92,8 @@ describe("DecisionEngine", () => {
     const m = "Saphir Global Tech part I LU0513908839";
     const a = await engine({ [m]: ex({ fund_name: "Saphir Global Tech", share_class: { ...noClass, letter: "I" } }) }).analyse(req(m));
     expect(a.proposal).toMatchObject({ decision: "ask_client", reason_code: "conflicting_information" });
+    // The record the name conflicts with is in the evidence.
+    expect(a.proposal.evidence.refdata).toMatchObject({ id: "t_sa", isin: "LU0513908839" });
   });
 
   it("asks when an ISIN comes with a name that fits several other funds of a brand (not an abbreviation of its own)", async () => {
@@ -159,6 +161,8 @@ describe("DecisionEngine", () => {
   it("rejects a valid ISIN RefData does not know", async () => {
     const a = await engine({}).analyse(req("FR0043956749"));
     expect(a.proposal).toMatchObject({ decision: "reject", reason_code: "not_found" });
+    // The empty search is in the evidence: "not found" must not read like "not looked up".
+    expect(a.proposal.evidence.refdata).toBe("No RefData instrument for FR0043956749");
   });
 
   it("asks for one request per fund", async () => {
@@ -188,6 +192,15 @@ describe("DecisionEngine", () => {
     const second = req("LU1759676973", "cli_b");
     const a = await engine({}, [first, second]).analyse(second);
     expect(a.proposal.decision).toBe("add");
+  });
+
+  it("says in the evidence what the client's earlier requests were about, or that there were none", async () => {
+    const first = req("LU0646740059", "cli_e");
+    const second = req("LU1759676973", "cli_e");
+    const a = await engine({}, [first, second]).analyse(second);
+    expect(a.proposal.decision).toBe("add");
+    expect(a.proposal.evidence.earlier_requests).toEqual([`${first.id}: Kestrel Green Bonds A EUR Acc (LU0646740059)`]);
+    expect((await engine({}, [first]).analyse(first)).proposal.evidence.earlier_requests).toBe("No earlier request from this client");
   });
 
   it("links a follow-up without a fund to the only earlier request, and asks when there are several", async () => {

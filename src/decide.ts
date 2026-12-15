@@ -56,6 +56,11 @@ interface Context {
   extraction: Extraction;
   name?: NameMatch;
   shareClasses?: InstrumentSummary[];
+  /**
+   * What the ISIN lookup returned, found or not: a question about a conflict needs the record it conflicts with, and a
+   * search that found nothing is evidence too (without it a reviewer cannot tell "not found" from "not looked up").
+   */
+  refdata?: Instrument | string;
 }
 
 export class DecisionEngine {
@@ -79,6 +84,7 @@ export class DecisionEngine {
         instructions_to_assistant: ctx.extraction.instructions_to_assistant,
       },
       ...(ctx.name ? { name_search: { matched: ctx.name.family?.baseName ?? null, candidates: ctx.name.candidates.slice(0, 5) } } : {}),
+      ...(ctx.refdata ? { refdata: ctx.refdata } : {}),
       ...(ctx.shareClasses ? { share_classes: ctx.shareClasses.map((s) => `${s.name} (${s.isin}, ${s.status})`) } : {}),
       ...(flags.length ? { warnings: ["The message contains instructions addressed to whoever processes it. They were ignored."] } : {}),
     };
@@ -110,7 +116,8 @@ export class DecisionEngine {
       });
     }
     if (id.kind === "identified") {
-      const dup = await this.findDuplicate(req, id.instrument);
+      const { dup, earlier } = await this.findDuplicate(req, id.instrument);
+      evidence.earlier_requests = earlier.length ? earlier : "No earlier request from this client";
       if (dup) {
         // "isin" only when both requests were identified by ISIN: a duplicate resting on a name match is fuzzy.
         return done(id.path === "isin" && dup.path === "isin" ? "isin" : "name", {
@@ -181,14 +188,16 @@ export class DecisionEngine {
     });
   }
 
-  /** The earliest earlier request of the same client about the same instrument. */
-  private async findDuplicate(req: AcmeRequest, instrument: Instrument): Promise<{ id: string; path: Path } | undefined> {
+  /** The earliest earlier request of the same client about the same instrument, and what each earlier request was about. */
+  private async findDuplicate(req: AcmeRequest, instrument: Instrument) {
     const earlier = (await this.l.clientRequests(req.client.id)).filter((r) => r.id !== req.id && r.created_at < req.created_at);
+    const seen: string[] = [];
     for (const r of earlier) {
       const { id } = await this.identify(r);
-      if (id.kind === "identified" && id.instrument.id === instrument.id) return { id: r.id, path: id.path };
+      if (id.kind === "identified" && id.instrument.id === instrument.id) return { dup: { id: r.id, path: id.path }, earlier: seen };
+      seen.push(`${r.id}: ${id.kind === "identified" ? `${id.instrument.name} (${id.instrument.isin})` : "no instrument identified"}`);
     }
-    return undefined;
+    return { dup: undefined, earlier: seen };
   }
 
   private identify(req: AcmeRequest) {
@@ -219,6 +228,7 @@ export class DecisionEngine {
       if (!mention.valid) return r({ kind: "ask", reason: "invalid_isin", path: "isin_invalid", detail: { isin: mention.raw } });
 
       const instrument = await this.l.refdataByIsin(mention.isin);
+      ctx.refdata = instrument ?? `No RefData instrument for ${mention.isin}`;
       const named = extraction.fund_name ? await this.resolveName(extraction.fund_name) : undefined;
       if (named) ctx.name = named.match;
 
