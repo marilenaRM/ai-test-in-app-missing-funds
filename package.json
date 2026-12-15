@@ -25,6 +25,7 @@
     "eval:conflicts": "tsx evals/conflicts.ts",
     "eval:questions": "tsx evals/questions.ts",
     "eval:extraction": "tsx evals/extraction.ts",
+    "eval:triage": "tsx evals/triage.ts",
     "shadow:report": "tsx evals/shadow.ts",
     "eval:search-recall": "tsx evals/search-recall.ts"
   },
