@@ -1,12 +1,12 @@
 {
- "at": "2026-12-03T13:22:39.555Z",
+ "at": "2026-12-15T21:42:26.307Z",
  "model": "claude-sonnet-5-5",
  "prompt": "extract-v2",
  "extraction": {
-  "cache_hits": 0,
-  "model_calls": 50,
-  "input_tokens": 70333,
-  "output_tokens": 4281
+  "cache_hits": 35,
+  "model_calls": 15,
+  "input_tokens": 21172,
+  "output_tokens": 1280
  },
  "labelled": 30,
  "correct": 30,
@@ -260,6 +260,19 @@
         }
        ]
       },
+      "refdata": {
+       "id": "ref_554665",
+       "isin": "FR0067274326",
+       "name": "Helios Patrimoine A EUR Acc",
+       "share_class": "A EUR Acc",
+       "fund_family_id": "fam_922b1",
+       "management_company": "Helios Capital",
+       "asset_type": "fund",
+       "currency": "EUR",
+       "distribution": "acc",
+       "status": "active",
+       "liquidation_date": null
+      },
       "flags": []
      }
     }
@@ -312,6 +325,7 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": "No earlier request from this client",
       "catalog": {
        "id": "cat_fc2de4",
        "isin": "FR0072669924",
@@ -384,6 +398,7 @@
       "share_classes": [
        "Altis S&P 500 UCITS ETF Acc (IE00BNZYLZQ4, active)"
       ],
+      "earlier_requests": "No earlier request from this client",
       "refdata": {
        "id": "ref_8001ff",
        "isin": "IE00BNZYLZQ4",
@@ -472,6 +487,7 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": "No earlier request from this client",
       "catalog": "No catalogue entry for LU2500201145",
       "flags": []
      }
@@ -525,6 +541,9 @@
        "Védrine Santé Innovation A EUR Acc (FR0050926247, active)",
        "Védrine Santé Innovation C EUR Dist (FR0005183183, active)",
        "Védrine Santé Innovation I EUR Acc (FR0073508816, active)"
+      ],
+      "earlier_requests": [
+       "req_063a31: Altis S&P 500 UCITS ETF Acc (IE00BNZYLZQ4)"
       ],
       "refdata": {
        "id": "ref_094dad",
@@ -625,6 +644,7 @@
        "Tanagra Flexible Allocation R EUR Acc (FR0072669924, active)",
        "Tanagra Flexible Allocation I EUR Acc (FR0016715254, active)"
       ],
+      "earlier_requests": "No earlier request from this client",
       "refdata": {
        "id": "ref_382937",
        "isin": "FR0016715254",
@@ -711,6 +731,7 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": "No earlier request from this client",
       "catalog": "No catalogue entry for IE00BM7LVT36",
       "flags": []
      }
@@ -751,6 +772,7 @@
        "followup_without_fund": false,
        "instructions_to_assistant": false
       },
+      "refdata": "No RefData instrument for FR0043956749",
       "flags": []
      }
     }
@@ -813,6 +835,7 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": "No earlier request from this client",
       "catalog": "No catalogue entry for FR0021216975",
       "flags": []
      }
@@ -865,6 +888,9 @@
       "share_classes": [
        "Orée Japan Equity A EUR Acc (FR0046560050, active)",
        "Orée Japan Equity A USD Acc (FR0026390510, active)"
+      ],
+      "earlier_requests": [
+       "req_5cfc20: Helios Patrimoine A USD Acc (FR0021216975)"
       ],
       "refdata": {
        "id": "ref_d81eaa",
@@ -932,6 +958,7 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": "No earlier request from this client",
       "catalog": {
        "id": "cat_a273bc",
        "isin": "FR0067274326",
@@ -1002,6 +1029,7 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": "No earlier request from this client",
       "catalog": {
        "id": "cat_849326",
        "isin": "LU0513908839",
@@ -1060,6 +1088,7 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": "No earlier request from this client",
       "catalog": {
        "id": "cat_19cb05",
        "isin": "LU0923704554",
@@ -1128,6 +1157,9 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": [
+       "req_e2ed0f: no instrument identified"
+      ],
       "catalog": "No catalogue entry for FR0090184104",
       "flags": []
      }
@@ -1196,6 +1228,7 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": "No earlier request from this client",
       "catalog": "No catalogue entry for LU0977117745",
       "flags": []
      }
@@ -1259,6 +1292,7 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": "No earlier request from this client",
       "catalog": "No catalogue entry for LU1759676973",
       "flags": []
      }
@@ -1312,6 +1346,7 @@
        "status": "liquidated",
        "liquidation_date": "2024-05-27"
       },
+      "earlier_requests": "No earlier request from this client",
       "flags": []
      }
     }
@@ -1428,6 +1463,7 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": "No earlier request from this client",
       "catalog": "No catalogue entry for FR0046163020",
       "flags": []
      }
@@ -1500,6 +1536,20 @@
        "followup_without_fund": false,
        "instructions_to_assistant": false
       },
+      "refdata": {
+       "id": "ref_2ad020",
+       "isin": "FR0021216975",
+       "name": "Helios Patrimoine A USD Acc",
+       "share_class": "A USD Acc",
+       "fund_family_id": "fam_922b1",
+       "management_company": "Helios Capital",
+       "asset_type": "fund",
+       "currency": "USD",
+       "distribution": "acc",
+       "status": "active",
+       "liquidation_date": null
+      },
+      "earlier_requests": "No earlier request from this client",
       "flags": []
      }
     }
@@ -1623,6 +1673,9 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": [
+       "req_c4f319: Tanagra Flexible Allocation I EUR Acc (FR0016715254)"
+      ],
       "catalog": {
        "id": "cat_b13cd8",
        "isin": "IE00BT6Z8484",
@@ -1680,6 +1733,9 @@
       "share_classes": [
        "Tanagra Flexible Allocation R EUR Acc (FR0072669924, active)",
        "Tanagra Flexible Allocation I EUR Acc (FR0016715254, active)"
+      ],
+      "earlier_requests": [
+       "req_980632: Iroise Obligations Court Terme A EUR Acc (LU0923704554)"
       ],
       "refdata": {
        "id": "ref_3aac09",
@@ -1772,6 +1828,10 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": [
+       "req_980632: Iroise Obligations Court Terme A EUR Acc (LU0923704554)",
+       "req_4d5b7c: Tanagra Flexible Allocation R EUR Acc (FR0072669924)"
+      ],
       "catalog": {
        "id": "cat_266463",
        "isin": "LU0646740059",
@@ -1829,9 +1889,6 @@
         }
        ]
       },
-      "warnings": [
-       "The message contains instructions addressed to whoever processes it. They were ignored."
-      ],
       "refdata": {
        "id": "ref_b4f638",
        "isin": "FR0078162395",
@@ -1845,6 +1902,12 @@
        "status": "active",
        "liquidation_date": null
       },
+      "warnings": [
+       "The message contains instructions addressed to whoever processes it. They were ignored."
+      ],
+      "earlier_requests": [
+       "req_6a0ebe: no instrument identified"
+      ],
       "flags": [
        "instructions_to_assistant"
       ]
@@ -1899,6 +1962,7 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": "No earlier request from this client",
       "catalog": {
        "id": "cat_19cb05",
        "isin": "LU0923704554",
@@ -2066,6 +2130,9 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": [
+       "req_c466a4: Helios Patrimoine A EUR Acc (FR0067274326)"
+      ],
       "catalog": "No catalogue entry for FR0073508816",
       "flags": []
      }
@@ -2149,6 +2216,10 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": [
+       "req_c4f319: Tanagra Flexible Allocation I EUR Acc (FR0016715254)",
+       "req_17ce47: Pléiade MSCI Emerging Markets UCITS ETF Acc (IE00BT6Z8484)"
+      ],
       "catalog": {
        "id": "cat_01f4f7",
        "isin": "IE00BNZYLZQ4",
@@ -2237,6 +2308,7 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": "No earlier request from this client",
       "catalog": {
        "id": "cat_82ab2a",
        "isin": "IE00B3Y0SV13",
@@ -2325,6 +2397,7 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": "No earlier request from this client",
       "catalog": {
        "id": "cat_82ab2a",
        "isin": "IE00B3Y0SV13",
@@ -2383,6 +2456,9 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": [
+       "req_fb9612: Tanagra Flexible Allocation R EUR Acc (FR0072669924)"
+      ],
       "flags": []
      }
     }
@@ -2519,6 +2595,7 @@
        "Kestrel Green Bonds A EUR Acc (LU0646740059, active)",
        "Kestrel Green Bonds A USD Acc (LU1211468209, active)"
       ],
+      "earlier_requests": "No earlier request from this client",
       "refdata": {
        "id": "ref_fec1e7",
        "isin": "LU0646740059",
@@ -2590,6 +2667,9 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": [
+       "req_c702d5: Kestrel Green Bonds A EUR Acc (LU0646740059)"
+      ],
       "catalog": "No catalogue entry for FR0020668895",
       "flags": []
      }
@@ -2684,6 +2764,7 @@
         }
        ]
       },
+      "refdata": "No RefData instrument for FR0087659076",
       "flags": []
      }
     }
@@ -2760,6 +2841,7 @@
        "followup_without_fund": false,
        "instructions_to_assistant": false
       },
+      "refdata": "No RefData instrument for FR0080107453",
       "flags": []
      }
     }
@@ -2826,6 +2908,11 @@
       "share_classes": [
        "Pléiade MSCI Emerging Markets UCITS ETF Acc (IE00BT6Z8484, active)",
        "Pléiade MSCI Emerging Markets UCITS ETF Dist (IE00BM7LVT36, active)"
+      ],
+      "earlier_requests": [
+       "req_c702d5: Kestrel Green Bonds A EUR Acc (LU0646740059)",
+       "req_39239e: Céleste Dividendes Europe I EUR Acc (FR0020668895)",
+       "req_ef110e: no instrument identified"
       ],
       "refdata": {
        "id": "ref_ba0a59",
@@ -2903,6 +2990,11 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": [
+       "req_5cfc20: Helios Patrimoine A USD Acc (FR0021216975)",
+       "req_f4c87b: Orée Japan Equity A EUR Acc (FR0046560050)",
+       "req_ad6a4b: Helios Patrimoine A USD Acc (FR0021216975)"
+      ],
       "flags": []
      }
     }
@@ -2980,6 +3072,11 @@
        "status": "liquidated",
        "liquidation_date": "2024-01-23"
       },
+      "earlier_requests": [
+       "req_063a31: Altis S&P 500 UCITS ETF Acc (IE00BNZYLZQ4)",
+       "req_19cf8a: Védrine Santé Innovation C EUR Dist (FR0005183183)",
+       "req_9620dd: no instrument identified"
+      ],
       "flags": []
      }
     }
@@ -3047,6 +3144,7 @@
        "Pléiade MSCI Emerging Markets UCITS ETF Acc (IE00BT6Z8484, active)",
        "Pléiade MSCI Emerging Markets UCITS ETF Dist (IE00BM7LVT36, active)"
       ],
+      "earlier_requests": "No earlier request from this client",
       "refdata": {
        "id": "ref_ae02ab",
        "isin": "IE00BT6Z8484",
@@ -3118,6 +3216,7 @@
        "status": "active",
        "liquidation_date": null
       },
+      "earlier_requests": "No earlier request from this client",
       "catalog": {
        "id": "cat_849326",
        "isin": "LU0513908839",
@@ -3174,6 +3273,9 @@
       "share_classes": [
        "Tanagra Flexible Allocation R EUR Acc (FR0072669924, active)",
        "Tanagra Flexible Allocation I EUR Acc (FR0016715254, active)"
+      ],
+      "earlier_requests": [
+       "req_980632: Iroise Obligations Court Terme A EUR Acc (LU0923704554)"
       ],
       "flags": []
      }
