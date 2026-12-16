@@ -30,9 +30,11 @@ Each rule says what it prevents and how it is enforced. The reason behind each l
 
 ## Changing the prompt or the rules
 
-- **Bump `PROMPT_VERSION` on every prompt change.** Enforced by: `tests/prompt.test.ts`. ADR 0004.
+- **Bump `PROMPT_VERSION` on every prompt change, `JUDGE_PROMPT_VERSION` on every judge prompt change.**
+  Enforced by: `tests/prompt.test.ts`. ADR 0004, ADR 0019.
 - **Run `npm run eval` before and after, on a fresh sandbox (`docker compose restart acme`), then `npm run eval:compare`:
-  no labelled request may go from right to wrong.** Read every changed unlabelled request. Then run `eval:conflicts`,
+  no labelled request may go from right to wrong.** Read every changed unlabelled request: `npm run eval:triage` puts
+  them in reading order, and never counts as evidence (ADR 0019). Then run `eval:conflicts`,
   `eval:questions` and `eval:extraction` again: their results are tied to the prompt. ADR 0009, ADR 0018.
 - **The fakes follow the real APIs.** Enforced by: `npm run test:e2e`. ADR 0006.
 

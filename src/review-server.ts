@@ -23,16 +23,19 @@ type Ev = {
   read_from_message?: { fund_name: string | null; share_class: Record<string, string | null> };
   name_search?: { matched: string | null; candidates: { baseName: string; coverage: number; brand: boolean }[] };
   share_classes?: string[];
-  refdata?: {
-    id: string;
-    isin: string;
-    name: string;
-    asset_type: string;
-    status: string;
-    liquidation_date?: string | null;
-    share_class: string | null;
-    management_company?: string | null;
-  };
+  refdata?:
+    | {
+        id: string;
+        isin: string;
+        name: string;
+        asset_type: string;
+        status: string;
+        liquidation_date?: string | null;
+        share_class: string | null;
+        management_company?: string | null;
+      }
+    | string;
+  earlier_requests?: string[] | string;
   catalog?: { id: string; name: string; isin: string } | string;
   previous_rejections?: { id: string; decision: string; note: string | null }[];
 };
@@ -69,7 +72,8 @@ function evidence(ev: Ev): string {
       `${ev.name_search.matched ? `matched <strong>${esc(ev.name_search.matched)}</strong>` : "<strong>no single match</strong>"}<br><small>${ev.name_search.candidates.map((c) => `${esc(c.baseName)} (${Math.round(c.coverage * 100)}% of words${c.brand ? "" : ", other brand"})`).join("; ")}</small>`,
     ]);
   }
-  if (ev.refdata) {
+  if (typeof ev.refdata === "string") rows.push(["RefData", esc(ev.refdata)]);
+  else if (ev.refdata) {
     const t = ev.refdata;
     rows.push([
       "RefData",
@@ -81,6 +85,11 @@ function evidence(ev: Ev): string {
     rows.push([
       "Catalogue",
       typeof ev.catalog === "string" ? esc(ev.catalog) : `<strong>${esc(ev.catalog.id)}</strong> ${esc(ev.catalog.name)} (${esc(ev.catalog.isin)})`,
+    ]);
+  if (ev.earlier_requests)
+    rows.push([
+      "Earlier requests of the client",
+      typeof ev.earlier_requests === "string" ? esc(ev.earlier_requests) : ev.earlier_requests.map(esc).join("<br>"),
     ]);
   if (ev.previous_rejections?.length)
     rows.push(["Rejected before", ev.previous_rejections.map((r) => `${esc(r.id)} ${esc(r.decision)}: ${esc(r.note ?? "no note")}`).join("<br>")]);
@@ -137,7 +146,7 @@ async function page(acme: ReviewPort, CSRF: string, shadow: boolean, flash?: str
     const req = await acme.request(p.request_id);
     const ev = (p.evidence ?? {}) as Ev;
     // The proposal was made against the catalogue of its time: re-check it so a stale add is caught before approving.
-    const nowInCatalog = p.decision === "add" && ev.refdata ? await acme.catalogByIsin(ev.refdata.isin) : undefined;
+    const nowInCatalog = p.decision === "add" && typeof ev.refdata === "object" ? await acme.catalogByIsin(ev.refdata.isin) : undefined;
     if (nowInCatalog)
       ev.warnings = [...(ev.warnings ?? []), `Added to the catalogue since this proposal (${nowInCatalog.id}): reject it, the next job run proposes a map.`];
     cards.push(`<section id="${esc(p.id)}" class="card d-${esc(p.decision)}">

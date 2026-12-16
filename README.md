@@ -24,8 +24,9 @@ npm run eval -- --labels path/to/labels.json
 npm run job
 ```
 
-Other commands: `eval:compare` (fails on a regression), `eval:stress`, `eval:conflicts`, `eval:questions`,
-`eval:extraction`, `shadow:report`, `check` (lint, types, 150 unit tests), `test:e2e` (contract tests). With `--labels`,
+Other commands: `eval:compare` (fails on a regression), `eval:triage` (puts the changed unlabelled requests in reading
+order, most suspect first), `eval:stress`, `eval:conflicts`, `eval:questions`, `eval:extraction`, `eval:search-recall`,
+`shadow:report`, `check` (lint, types, 162 unit tests), `test:e2e` (contract tests). With `--labels`,
 the evaluation prints the same per-path table for the other dataset and leaves this one's evidence
 (`evals/results/latest.json`) as it is. Each pair on the auto-approval list is `on` or `shadow` in `src/autoapprove.ts`;
 `AUTO_APPROVE` is the global switch: `on` (each pair's mode, default), `shadow` (every pair) or `off`. **On real traffic,
@@ -129,7 +130,7 @@ rejection never run alone.
 
 Costliest decisions first, coloured by cost. Each card: why it waits, the message, the decision and rationale, ISINs found
 (check digit) and numbers ignored, the name search and runners-up, the RefData record, all share classes, the catalogue
-entry, earlier rejections and the exact reply, plus a warning if the fund was added since. Below the cards, the requests a
+entry, the client's earlier requests, earlier rejections and the exact reply, plus a warning if the fund was added since. Below the cards, the requests a
 person rejected and the job will not propose again, to answer by hand. Reviewer token server-side, localhost only, CSRF
 on forms.
 
@@ -161,6 +162,12 @@ other way round. That is why every question went back to a person and `add` via 
 replies, the model's stability, its cost and its conflict step are now measured. A second review held the repository to
 its own 5% bar: the larger conflict set it asked for found three misses on a path that ran alone, since fixed and
 measured again on fresh cases.
+
+After a rule or prompt change, a person reads every unlabelled request whose proposal changed. A second model now puts
+that list in reading order (`eval:triage`, ADR 0019). It never decides and never counts as evidence. On the latest run
+it raised no false alarm and caught 28 of 28 planted mistakes (R34). Its first calibration also showed a gap a reviewer
+had too: a proposal did not say which searches found nothing. It now records an ISIN unknown to RefData and the client's
+earlier requests, or that there were none.
 
 Each choice, what prompted it and what backs it is in [docs/decision-log.md](docs/decision-log.md). Each run behind a
 figure in this README, with its result and conclusion, is in [docs/runs.md](docs/runs.md).
